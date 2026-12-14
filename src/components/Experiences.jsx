@@ -1,0 +1,156 @@
+import { useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Compass, ChevronDown } from 'lucide-react';
+import { DESERT_EXPERIENCES, HOTEL_IMAGES } from '../data/hotelData';
+import { openWhatsAppDesertEnquiry } from '../utils/whatsapp';
+
+export default function Experiences() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <section
+      id="experiences"
+      className="scroll-mt-20 bg-warm-ivory text-deep-charcoal py-20 sm:py-24 lg:py-32"
+    >
+      <div className="editorial-container">
+        {/* Top Editorial Intro + Authentic Guest Rooftop Image */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left Sticky Story & Photo */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 space-y-7 min-w-0"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <span className="inline-block w-7 h-px bg-antique-bronze" aria-hidden="true" />
+                <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-antique-bronze font-semibold">
+                  Desert Safari & Experiences
+                </p>
+              </div>
+              <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.06] text-deep-charcoal font-medium">
+                Beyond the Fort. Into the Thar.
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-deep-charcoal/85 max-w-xl">
+                Our desert family helps travellers step beyond the sandstone battlements
+                into the living rhythms of the Thar Desert—guided personally with local
+                knowledge rather than impersonal tour buses.
+              </p>
+            </div>
+
+            <figure className="relative photo-zoom-frame overflow-hidden border border-antique-bronze/25 bg-muted-beige/40">
+              <img
+                src={HOTEL_IMAGES.guestsRooftop}
+                alt="Guests smiling around a rooftop breakfast and evening gathering at Hotel Nomadic Haveli overlooking the panoramic Jaisalmer horizon"
+                loading="lazy"
+                className="w-full aspect-[4/3] object-cover"
+              />
+              <figcaption className="bg-deep-charcoal text-muted-beige px-5 py-3.5 text-xs tracking-[0.04em] flex items-center justify-between gap-4">
+                <span>
+                  Shared stories and sunrise preparations on the rooftop before heading
+                  into the dunes.
+                </span>
+                <Compass className="w-4 h-4 text-sandstone shrink-0" aria-hidden="true" />
+              </figcaption>
+            </figure>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => openWhatsAppDesertEnquiry()}
+                className="inline-flex items-center justify-center gap-2.5 bg-deep-charcoal hover:bg-antique-bronze text-warm-ivory text-xs uppercase tracking-[0.18em] font-semibold px-7 py-4 transition-colors duration-200 cursor-pointer"
+              >
+                <span>Plan Your Desert Experience</span>
+                <ArrowUpRight className="w-4 h-4 text-sandstone" aria-hidden="true" />
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Right Interactive Experience Folio */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 min-w-0"
+          >
+            <div className="border-t border-antique-bronze/30">
+              {DESERT_EXPERIENCES.map((exp, idx) => {
+                const isOpen = activeIndex === idx;
+                return (
+                  <div
+                    key={exp.title}
+                    className="border-b border-antique-bronze/25 transition-colors duration-200"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setActiveIndex(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                    >
+                      <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
+                        <span className="font-display text-2xl sm:text-3xl text-antique-bronze/80 font-medium shrink-0">
+                          {exp.number}
+                        </span>
+                        <h3 className="font-display text-2xl sm:text-3xl text-deep-charcoal group-hover:text-antique-bronze transition-colors font-medium tracking-[0.02em]">
+                          {exp.title}
+                        </h3>
+                      </div>
+
+                      <ChevronDown
+                        className={`w-5 h-5 text-antique-bronze shrink-0 transition-transform duration-300 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={prefersReduced ? false : { opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
+                          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="pl-10 sm:pl-14 pb-7 pr-2 space-y-4">
+                            <p className="text-sm sm:text-base leading-relaxed text-deep-charcoal/85">
+                              {exp.description}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => openWhatsAppDesertEnquiry(exp.title)}
+                              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-antique-bronze hover:text-deep-charcoal transition-colors cursor-pointer"
+                            >
+                              <span>Enquire on WhatsApp</span>
+                              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            </button>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-8 bg-ivory-surface border border-antique-bronze/20 p-6">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-antique-bronze font-semibold">
+                Tailored Directly With Our Hosts
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-deep-charcoal/80">
+                Every Thar Desert route is arranged directly in conversation with Hanif
+                and Nasir based on your travel dates, comfort preference, and time in
+                Jaisalmer.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,295 @@
+import { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/hotelData';
+
+export default function Gallery({ onLightboxToggle }) {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const prefersReduced = useReducedMotion();
+
+  const filteredItems =
+    selectedCategory === 'All'
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
+
+  const openLightbox = (index) => {
+    setLightboxIndex(index);
+    if (onLightboxToggle) onLightboxToggle(true);
+  };
+
+  const closeLightbox = useCallback(() => {
+    setLightboxIndex(null);
+    if (onLightboxToggle) onLightboxToggle(false);
+  }, [onLightboxToggle]);
+
+  const showPrev = useCallback(() => {
+    setLightboxIndex((prev) =>
+      prev === null ? null : (prev - 1 + filteredItems.length) % filteredItems.length
+    );
+  }, [filteredItems.length]);
+
+  const showNext = useCallback(() => {
+    setLightboxIndex((prev) =>
+      prev === null ? null : (prev + 1) % filteredItems.length
+    );
+  }, [filteredItems.length]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightboxIndex, closeLightbox, showPrev, showNext]);
+
+  const activePhoto =
+    lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
+
+  return (
+    <section
+      id="gallery"
+      className="scroll-mt-20 bg-warm-ivory text-deep-charcoal py-20 sm:py-24 lg:py-32"
+    >
+      <div className="editorial-container space-y-10 sm:space-y-12">
+        {/* Header & Category Tabs */}
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-8 border-b border-antique-bronze/25">
+          <div className="max-w-xl space-y-4">
+            <div className="flex items-center gap-3">
+              <span className="inline-block w-7 h-px bg-antique-bronze" aria-hidden="true" />
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-antique-bronze font-semibold">
+                Photographic Gallery
+              </p>
+            </div>
+            <h2 className="font-display text-3xl sm:text-5xl leading-[1.08] text-deep-charcoal font-medium">
+              Life Inside Golden Walls.
+            </h2>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Gallery categories"
+            className="flex flex-wrap gap-2 shrink-0"
+          >
+            {GALLERY_CATEGORIES.map((category) => {
+              const isSelected = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  role="tab"
+                  aria-selected={isSelected}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(category);
+                    setLightboxIndex(null);
+                  }}
+                  className={`px-3.5 py-2 text-[11px] uppercase tracking-[0.13em] transition-colors duration-200 cursor-pointer border whitespace-nowrap ${
+                    isSelected
+                      ? 'bg-deep-charcoal text-warm-ivory border-deep-charcoal'
+                      : 'bg-transparent text-deep-charcoal/80 border-antique-bronze/30 hover:border-deep-charcoal'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Asymmetric Masonry Grid */}
+        <motion.div
+          layout={!prefersReduced}
+          className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-start"
+        >
+          {filteredItems.map((item, idx) => {
+            const dynamicSpan =
+              selectedCategory === 'All'
+                ? item.spanClass
+                : filteredItems.length === 1
+                ? 'md:col-span-10 md:col-start-2'
+                : filteredItems.length === 2
+                ? 'md:col-span-6'
+                : 'md:col-span-4';
+
+            return (
+              <motion.figure
+                key={item.id}
+                layout={!prefersReduced}
+                initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className={`${dynamicSpan} min-w-0 group`}
+              >
+                <button
+                  type="button"
+                  onClick={() => openLightbox(idx)}
+                  aria-label={`View full size photo: ${item.title}`}
+                  className="relative w-full text-left overflow-hidden bg-muted-beige/30 border border-antique-bronze/20 block cursor-pointer photo-zoom-frame"
+                >
+                  <img
+                    src={item.src}
+                    alt={`${item.title} — ${item.caption}`}
+                    loading="lazy"
+                    className={`w-full ${
+                      selectedCategory === 'All' ? item.aspectClass : 'aspect-[4/3]'
+                    } object-cover`}
+                  />
+
+                  <div
+                    aria-hidden="true"
+                    className="
+                      absolute inset-0 bg-gradient-to-t from-charcoal-deep/80 via-charcoal-deep/10 to-transparent
+                      opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300
+                      flex flex-col justify-between p-5
+                    "
+                  >
+                    <div className="flex justify-end">
+                      <span className="inline-flex items-center justify-center w-9 h-9 bg-deep-charcoal/85 text-sandstone border border-sandstone/30">
+                        <Maximize2 className="w-4 h-4" />
+                      </span>
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-sandstone font-semibold">
+                        {item.category}
+                      </p>
+                      <p className="font-display text-2xl text-warm-ivory mt-0.5">
+                        {item.title}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+
+                <figcaption className="mt-2.5 flex items-baseline justify-between gap-4">
+                  <span className="font-display text-lg text-deep-charcoal font-medium">
+                    {item.title}
+                  </span>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-antique-bronze shrink-0">
+                    {item.category}
+                  </span>
+                </figcaption>
+              </motion.figure>
+            );
+          })}
+        </motion.div>
+      </div>
+
+      {/* Full-Screen Lightbox */}
+      <AnimatePresence>
+        {activePhoto && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.24 }}
+            className="fixed inset-0 z-50 bg-charcoal-deep/96 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Photo lightbox: ${activePhoto.title}`}
+            onClick={closeLightbox}
+          >
+            {/* Top Bar */}
+            <div
+              className="flex items-center justify-between text-warm-ivory"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="text-xs uppercase tracking-[0.2em] text-sandstone">
+                {lightboxIndex + 1} / {filteredItems.length} · {activePhoto.category}
+              </div>
+
+              <button
+                type="button"
+                onClick={closeLightbox}
+                aria-label="Close lightbox"
+                className="inline-flex items-center justify-center w-11 h-11 border border-sandstone/35 text-warm-ivory hover:bg-sandstone hover:text-deep-charcoal transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Center Image & Navigation */}
+            <div
+              className="relative flex-1 flex items-center justify-center my-4 min-h-0"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={showPrev}
+                aria-label="Previous image"
+                className="hidden sm:inline-flex items-center justify-center w-12 h-12 border border-sandstone/35 bg-deep-charcoal/80 text-warm-ivory hover:bg-sandstone hover:text-deep-charcoal transition-colors mr-4 shrink-0 cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+
+              <motion.img
+                key={activePhoto.id}
+                src={activePhoto.src}
+                alt={`${activePhoto.title} — ${activePhoto.caption}`}
+                initial={prefersReduced ? false : { opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={prefersReduced ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="max-h-[72vh] max-w-full w-auto h-auto object-contain border border-sandstone/20"
+              />
+
+              <button
+                type="button"
+                onClick={showNext}
+                aria-label="Next image"
+                className="hidden sm:inline-flex items-center justify-center w-12 h-12 border border-sandstone/35 bg-deep-charcoal/80 text-warm-ivory hover:bg-sandstone hover:text-deep-charcoal transition-colors ml-4 shrink-0 cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Bottom Caption + Mobile Prev/Next */}
+            <div
+              className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-sandstone/20 pt-4 text-warm-ivory"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div>
+                <h3 className="font-display text-2xl sm:text-3xl text-warm-ivory font-medium">
+                  {activePhoto.title}
+                </h3>
+                <p className="text-sm text-muted-beige/85 mt-1">
+                  {activePhoto.caption}
+                </p>
+              </div>
+
+              <div className="flex sm:hidden items-center gap-3">
+                <button
+                  type="button"
+                  onClick={showPrev}
+                  aria-label="Previous image"
+                  className="flex-1 inline-flex items-center justify-center gap-2 border border-sandstone/35 py-3 text-xs uppercase tracking-[0.16em]"
+                >
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                  Prev
+                </button>
+                <button
+                  type="button"
+                  onClick={showNext}
+                  aria-label="Next image"
+                  className="flex-1 inline-flex items-center justify-center gap-2 border border-sandstone/35 py-3 text-xs uppercase tracking-[0.16em]"
+                >
+                  Next
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

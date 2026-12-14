@@ -1,0 +1,51 @@
+import { motion, useReducedMotion } from 'framer-motion';
+import { openWhatsAppGeneralEnquiry } from '../utils/whatsapp';
+
+export default function WhatsAppButton({ hidden = false }) {
+  const prefersReduced = useReducedMotion();
+
+  if (hidden) return null;
+
+  return (
+    <motion.div
+      initial={prefersReduced ? false : { opacity: 0, y: 16, scale: 0.94 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.45, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-30"
+    >
+      <button
+        type="button"
+        onClick={openWhatsAppGeneralEnquiry}
+        aria-label="Enquire with Hotel Nomadic Haveli on WhatsApp"
+        className="group relative flex items-center justify-center w-13 h-13 bg-deep-charcoal hover:bg-antique-bronze text-warm-ivory border border-sandstone/65 shadow-[0_12px_28px_rgba(23,20,17,0.36)] transition-colors duration-200 cursor-pointer"
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none hidden md:block absolute right-full mr-3 px-3 py-1.5 bg-deep-charcoal text-warm-ivory border border-sandstone/40 text-[11px] uppercase tracking-[0.16em] font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
+        >
+          WhatsApp Enquiry
+        </span>
+
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          className="text-sandstone group-hover:text-warm-ivory transition-colors duration-200 shrink-0"
+        >
+          <path
+            d="M12 2.25C6.615 2.25 2.25 6.615 2.25 12c0 1.855.52 3.588 1.422 5.063L2.5 21.5l4.575-1.153A9.708 9.708 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Z"
+            stroke="currentColor"
+            strokeWidth="1.65"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M9.15 8.65c-.22-.49-.45-.5-.66-.51h-.56c-.2 0-.52.07-.79.37-.27.3-1.03 1.01-1.03 2.46 0 1.45 1.06 2.85 1.21 3.05.15.2 2.04 3.27 5.04 4.45 2.49.98 3 .79 3.54.74.54-.05 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.12-.27-.2-.57-.35-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.65-1.6-.91-2.16Z"
+            fill="currentColor"
+          />
+        </svg>
+      </button>
+    </motion.div>
+  );
+}
