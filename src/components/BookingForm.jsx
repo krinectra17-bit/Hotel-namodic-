@@ -35,7 +35,7 @@ export default function BookingForm({ selectedRoom }) {
     checkOut: '',
     adults: 2,
     children: 0,
-    roomCategory: ROOMS[2].name, // Deluxe Double Room default
+    roomCategory: ROOMS[1]?.name || ROOMS[0].name, // Deluxe Double Room default
     additionalRequirements: '',
     contactPreference: '',
   });

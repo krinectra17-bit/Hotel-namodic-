@@ -1,11 +1,7 @@
 import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ROOMS } from '../data/hotelData';
-import {
-  ArchitecturalRoomPlaque,
-  FeaturedRoomSpread,
-  MobileRoomCard,
-} from './RoomShowcase';
+import { FeaturedRoomSpread, MobileRoomCard } from './RoomShowcase';
 
 export default function Accommodation({ onSelectRoom }) {
   const [activeJump, setActiveJump] = useState(ROOMS[0].id);
@@ -54,8 +50,6 @@ export default function Accommodation({ onSelectRoom }) {
     }
   };
 
-  let photoSpreadIndex = 0;
-
   return (
     <section
       id="accommodation"
@@ -72,7 +66,7 @@ export default function Accommodation({ onSelectRoom }) {
               </p>
             </div>
             <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.06] text-deep-charcoal font-medium">
-              Five Sanctuary Categories Carved in Golden Stone.
+              Heritage Rooms Carved in Golden Stone.
             </h2>
           </div>
 
@@ -147,32 +141,21 @@ export default function Accommodation({ onSelectRoom }) {
           </div>
 
           <p className="mt-2 text-center text-[11px] uppercase tracking-[0.2em] text-antique-bronze font-medium">
-            Swipe horizontally · {ROOMS.find((r) => r.id === activeJump)?.number} of 05
+            Swipe horizontally · {ROOMS.find((r) => r.id === activeJump)?.number} of{' '}
+            {String(ROOMS.length).padStart(2, '0')}
           </p>
         </div>
 
-        {/* Desktop (lg+): Grand Sequential 01 -> 05 Editorial Monograph */}
+        {/* Desktop (lg+): Sequential Editorial Monograph */}
         <div className="hidden lg:block">
-          {ROOMS.map((room) => {
-            if (room.image) {
-              const currentIdx = photoSpreadIndex++;
-              return (
-                <FeaturedRoomSpread
-                  key={room.id}
-                  room={room}
-                  index={currentIdx}
-                  onSelectForBooking={onSelectRoom}
-                />
-              );
-            }
-            return (
-              <ArchitecturalRoomPlaque
-                key={room.id}
-                room={room}
-                onSelectForBooking={onSelectRoom}
-              />
-            );
-          })}
+          {ROOMS.map((room, index) => (
+            <FeaturedRoomSpread
+              key={room.id}
+              room={room}
+              index={index}
+              onSelectForBooking={onSelectRoom}
+            />
+          ))}
         </div>
       </div>
     </section>

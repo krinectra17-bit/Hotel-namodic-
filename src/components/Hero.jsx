@@ -43,13 +43,13 @@ export default function Hero() {
         />
       </motion.div>
 
-      {/* Calibrated night scrim preserving illuminated fort ramparts */}
+      {/* Calibrated night scrim preserving crisp illuminated fort ramparts */}
       <div
         aria-hidden="true"
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(23,20,17,0.72) 0%, rgba(23,20,17,0.18) 34%, rgba(23,20,17,0.68) 64%, rgba(23,20,17,0.95) 100%)',
+            'linear-gradient(180deg, rgba(23,20,17,0.52) 0%, rgba(23,20,17,0.06) 36%, rgba(23,20,17,0.56) 68%, rgba(23,20,17,0.92) 100%)',
         }}
       />
       <div
@@ -57,7 +57,7 @@ export default function Hero() {
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at 22% 78%, rgba(23,20,17,0.84) 0%, rgba(23,20,17,0) 64%)',
+            'radial-gradient(circle at 22% 80%, rgba(23,20,17,0.78) 0%, rgba(23,20,17,0) 60%)',
         }}
       />
 

@@ -38,29 +38,6 @@ export const HOTEL_INFO = {
 export const ROOMS = [
   {
     number: '01',
-    id: 'economy-double',
-    name: 'Economy Double Room',
-    subtitle: 'Intimate Fort Living',
-    description:
-      'A thoughtful retreat inside the living fort walls, designed for independent travellers seeking peaceful rest with immediate access to our panoramic rooftop terrace and dining hall.',
-    bedConfiguration: 'One double bed',
-    size: null,
-    viewInfo: 'Fort lane ambiance & open rooftop terrace access',
-    amenities: [
-      'One double bed',
-      'Private bathroom',
-      'Terrace and dining access',
-      'Free Wi-Fi',
-      'A/C and non-A/C options',
-    ],
-    image: null,
-    imageAlt: null,
-    aspectClass: 'aspect-[4/3]',
-    photoNote:
-      'Authentic room photographs shared directly on WhatsApp upon enquiry.',
-  },
-  {
-    number: '02',
     id: 'standard-double',
     name: 'Standard Double Room',
     subtitle: 'Jharokha Alcove & Golden Heritage Walls',
@@ -81,7 +58,7 @@ export const ROOMS = [
     aspectClass: 'aspect-[4/3]',
   },
   {
-    number: '03',
+    number: '02',
     id: 'deluxe-double',
     name: 'Deluxe Double Room',
     subtitle: 'Arched Windows, Double & Twin Quarters',
@@ -103,7 +80,7 @@ export const ROOMS = [
     aspectClass: 'aspect-[4/3]',
   },
   {
-    number: '04',
+    number: '03',
     id: 'family-room',
     name: 'Family Room',
     subtitle: 'Generous Quarters for Families & Explorers',
@@ -123,29 +100,6 @@ export const ROOMS = [
     imageAlt:
       'Spacious Family Room at Hotel Nomadic Haveli with one carved king bed, four blue wooden bunk beds, arched triple windows, and emerald hanging lanterns',
     aspectClass: 'aspect-[16/10]',
-  },
-  {
-    number: '05',
-    id: 'rooftop-terrace-tent',
-    name: 'Rooftop Terrace Tent',
-    subtitle: 'Open-Sky Sleeping Above the Fort',
-    description:
-      'A quintessential desert-style solo sanctuary perched on the terrace, letting you fall asleep beneath Rajasthani stars and wake to golden morning light over Jaisalmer.',
-    bedConfiguration: 'Single-bed accommodation',
-    size: 'Approximately 7 sq. m.',
-    viewInfo: 'City and landmark views',
-    amenities: [
-      'Single-bed accommodation',
-      'Approximately 7 sq. m.',
-      'Open-air terrace experience',
-      'Shared bathroom',
-      'City and landmark views',
-    ],
-    image: null,
-    imageAlt: null,
-    aspectClass: 'aspect-[4/3]',
-    photoNote:
-      'Terrace tent setup photos shared directly on WhatsApp upon enquiry.',
   },
 ];
 
