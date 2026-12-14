@@ -60,12 +60,12 @@ export default function Gallery({ onLightboxToggle }) {
   return (
     <section
       id="gallery"
-      className="scroll-mt-20 bg-warm-ivory text-deep-charcoal py-20 sm:py-24 lg:py-32"
+      className="scroll-mt-20 bg-warm-ivory text-deep-charcoal py-14 sm:py-22 lg:py-32"
     >
-      <div className="editorial-container space-y-10 sm:space-y-12">
-        {/* Header & Category Tabs */}
-        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-8 border-b border-antique-bronze/25">
-          <div className="max-w-xl space-y-4">
+      <div className="editorial-container space-y-7 sm:space-y-12">
+        {/* Header & Single-Row Swipeable Category Tabs */}
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5 sm:gap-6 pb-5 sm:pb-8 border-b border-antique-bronze/25">
+          <div className="max-w-xl space-y-3 sm:space-y-4">
             <div className="flex items-center gap-3">
               <span className="inline-block w-7 h-px bg-antique-bronze" aria-hidden="true" />
               <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-antique-bronze font-semibold">
@@ -80,7 +80,7 @@ export default function Gallery({ onLightboxToggle }) {
           <div
             role="tablist"
             aria-label="Gallery categories"
-            className="flex flex-wrap gap-2 shrink-0"
+            className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-5 px-5 sm:mx-0 sm:px-0 pb-1 sm:pb-0 shrink-0"
           >
             {GALLERY_CATEGORIES.map((category) => {
               const isSelected = selectedCategory === category;
@@ -94,7 +94,7 @@ export default function Gallery({ onLightboxToggle }) {
                     setSelectedCategory(category);
                     setLightboxIndex(null);
                   }}
-                  className={`px-3.5 py-2 text-[11px] uppercase tracking-[0.13em] transition-colors duration-200 cursor-pointer border whitespace-nowrap ${
+                  className={`shrink-0 px-3.5 py-2 text-[11px] uppercase tracking-[0.13em] transition-colors duration-200 cursor-pointer border whitespace-nowrap ${
                     isSelected
                       ? 'bg-deep-charcoal text-warm-ivory border-deep-charcoal'
                       : 'bg-transparent text-deep-charcoal/80 border-antique-bronze/30 hover:border-deep-charcoal'
@@ -107,10 +107,10 @@ export default function Gallery({ onLightboxToggle }) {
           </div>
         </div>
 
-        {/* Asymmetric Masonry Grid */}
+        {/* Asymmetric Masonry Grid (2-col compact on small screens for 'All' or 1-col clean for filtered) */}
         <motion.div
           layout={!prefersReduced}
-          className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-start"
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-5 sm:gap-6 items-start"
         >
           {filteredItems.map((item, idx) => {
             const dynamicSpan =
@@ -146,12 +146,20 @@ export default function Gallery({ onLightboxToggle }) {
                     } object-cover`}
                   />
 
+                  {/* Always-visible expand indicator on touch/mobile; rich hover scrim on desktop */}
+                  <span
+                    aria-hidden="true"
+                    className="lg:hidden absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 bg-deep-charcoal/85 text-sandstone border border-sandstone/40"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </span>
+
                   <div
                     aria-hidden="true"
                     className="
-                      absolute inset-0 bg-gradient-to-t from-charcoal-deep/80 via-charcoal-deep/10 to-transparent
+                      hidden lg:flex absolute inset-0 bg-gradient-to-t from-charcoal-deep/80 via-charcoal-deep/10 to-transparent
                       opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300
-                      flex flex-col justify-between p-5
+                      flex-col justify-between p-5
                     "
                   >
                     <div className="flex justify-end">
@@ -170,11 +178,11 @@ export default function Gallery({ onLightboxToggle }) {
                   </div>
                 </button>
 
-                <figcaption className="mt-2.5 flex items-baseline justify-between gap-4">
-                  <span className="font-display text-lg text-deep-charcoal font-medium">
+                <figcaption className="mt-2.5 flex items-baseline justify-between gap-3">
+                  <span className="font-display text-lg text-deep-charcoal font-medium leading-tight">
                     {item.title}
                   </span>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-antique-bronze shrink-0">
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-antique-bronze shrink-0">
                     {item.category}
                   </span>
                 </figcaption>
@@ -239,7 +247,7 @@ export default function Gallery({ onLightboxToggle }) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={prefersReduced ? undefined : { opacity: 0 }}
                 transition={{ duration: 0.25 }}
-                className="max-h-[72vh] max-w-full w-auto h-auto object-contain border border-sandstone/20"
+                className="max-h-[68vh] sm:max-h-[72vh] max-w-full w-auto h-auto object-contain border border-sandstone/20"
               />
 
               <button
@@ -261,7 +269,7 @@ export default function Gallery({ onLightboxToggle }) {
                 <h3 className="font-display text-2xl sm:text-3xl text-warm-ivory font-medium">
                   {activePhoto.title}
                 </h3>
-                <p className="text-sm text-muted-beige/85 mt-1">
+                <p className="text-xs sm:text-sm text-muted-beige/85 mt-1">
                   {activePhoto.caption}
                 </p>
               </div>
@@ -271,7 +279,7 @@ export default function Gallery({ onLightboxToggle }) {
                   type="button"
                   onClick={showPrev}
                   aria-label="Previous image"
-                  className="flex-1 inline-flex items-center justify-center gap-2 border border-sandstone/35 py-3 text-xs uppercase tracking-[0.16em]"
+                  className="flex-1 inline-flex items-center justify-center gap-2 border border-sandstone/40 py-3.5 text-xs uppercase tracking-[0.16em]"
                 >
                   <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   Prev
@@ -280,7 +288,7 @@ export default function Gallery({ onLightboxToggle }) {
                   type="button"
                   onClick={showNext}
                   aria-label="Next image"
-                  className="flex-1 inline-flex items-center justify-center gap-2 border border-sandstone/35 py-3 text-xs uppercase tracking-[0.16em]"
+                  className="flex-1 inline-flex items-center justify-center gap-2 border border-sandstone/40 py-3.5 text-xs uppercase tracking-[0.16em]"
                 >
                   Next
                   <ChevronRight className="w-4 h-4" aria-hidden="true" />

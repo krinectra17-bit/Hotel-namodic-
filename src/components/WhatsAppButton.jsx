@@ -1,29 +1,52 @@
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { openWhatsAppGeneralEnquiry } from '../utils/whatsapp';
 
 export default function WhatsAppButton({ hidden = false }) {
   const prefersReduced = useReducedMotion();
+  const [inBookingZone, setInBookingZone] = useState(false);
+
+  useEffect(() => {
+    const bookingEl = document.getElementById('booking');
+    if (!bookingEl || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInBookingZone(entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(bookingEl);
+    return () => observer.disconnect();
+  }, []);
 
   if (hidden) return null;
 
   return (
     <motion.div
-      initial={prefersReduced ? false : { opacity: 0, y: 16, scale: 0.94 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.45, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-30"
+      initial={prefersReduced ? false : { opacity: 0, y: 16, scale: 0.92 }}
+      animate={{
+        opacity: inBookingZone ? 0 : 1,
+        y: inBookingZone ? 12 : 0,
+        scale: inBookingZone ? 0.92 : 1,
+      }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 ${
+        inBookingZone ? 'pointer-events-none' : ''
+      }`}
     >
       <button
         type="button"
         onClick={openWhatsAppGeneralEnquiry}
         aria-label="Enquire with Hotel Nomadic Haveli on WhatsApp"
-        className="group relative flex items-center justify-center w-13 h-13 bg-deep-charcoal hover:bg-antique-bronze text-warm-ivory border border-sandstone/65 shadow-[0_12px_28px_rgba(23,20,17,0.36)] transition-colors duration-200 cursor-pointer"
+        tabIndex={inBookingZone ? -1 : 0}
+        className="group relative flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-sandstone hover:bg-desert-gold text-deep-charcoal border border-warm-ivory/40 shadow-[0_10px_28px_rgba(23,20,17,0.34)] transition-colors duration-200 cursor-pointer"
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none hidden md:block absolute right-full mr-3 px-3 py-1.5 bg-deep-charcoal text-warm-ivory border border-sandstone/40 text-[11px] uppercase tracking-[0.16em] font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
+          className="pointer-events-none hidden md:block absolute right-full mr-3 px-3.5 py-2 bg-deep-charcoal text-warm-ivory border border-sandstone/40 text-[11px] uppercase tracking-[0.16em] font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200 shadow-lg"
         >
-          WhatsApp Enquiry
+          Chat on WhatsApp
         </span>
 
         <svg
@@ -32,12 +55,12 @@ export default function WhatsAppButton({ hidden = false }) {
           viewBox="0 0 24 24"
           fill="none"
           aria-hidden="true"
-          className="text-sandstone group-hover:text-warm-ivory transition-colors duration-200 shrink-0"
+          className="text-deep-charcoal shrink-0"
         >
           <path
             d="M12 2.25C6.615 2.25 2.25 6.615 2.25 12c0 1.855.52 3.588 1.422 5.063L2.5 21.5l4.575-1.153A9.708 9.708 0 0 0 12 21.75c5.385 0 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Z"
             stroke="currentColor"
-            strokeWidth="1.65"
+            strokeWidth="1.75"
             strokeLinejoin="round"
           />
           <path

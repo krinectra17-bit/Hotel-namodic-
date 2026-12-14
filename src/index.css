@@ -120,6 +120,16 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   opacity: 0.72;
 }
 
+/* Hide scrollbars cleanly for horizontal touch carousels & filter strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

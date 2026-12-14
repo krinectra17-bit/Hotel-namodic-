@@ -1,15 +1,56 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ROOMS } from '../data/hotelData';
-import { FeaturedRoomSpread, ArchitecturalRoomPlaque } from './RoomShowcase';
+import {
+  ArchitecturalRoomPlaque,
+  FeaturedRoomSpread,
+  MobileRoomCard,
+} from './RoomShowcase';
 
 export default function Accommodation({ onSelectRoom }) {
   const [activeJump, setActiveJump] = useState(ROOMS[0].id);
+  const carouselRef = useRef(null);
 
   const handleJump = (roomId) => {
     setActiveJump(roomId);
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
+    if (isMobile) {
+      const card = document.getElementById(`m-room-${roomId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+      return;
+    }
     const el = document.getElementById(`room-${roomId}`);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleCarouselStep = (dir) => {
+    const idx = ROOMS.findIndex((r) => r.id === activeJump);
+    const nextIdx = (idx + dir + ROOMS.length) % ROOMS.length;
+    handleJump(ROOMS[nextIdx].id);
+  };
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    let closestId = ROOMS[0].id;
+    let minDist = Infinity;
+    for (const room of ROOMS) {
+      const child = document.getElementById(`m-room-${room.id}`);
+      if (!child) continue;
+      const childCenter = child.offsetLeft + child.offsetWidth / 2;
+      const dist = Math.abs(center - childCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closestId = room.id;
+      }
+    }
+    if (closestId !== activeJump) {
+      setActiveJump(closestId);
     }
   };
 
@@ -18,12 +59,12 @@ export default function Accommodation({ onSelectRoom }) {
   return (
     <section
       id="accommodation"
-      className="scroll-mt-20 bg-ivory-surface text-deep-charcoal py-20 sm:py-24 lg:py-32"
+      className="scroll-mt-20 bg-ivory-surface text-deep-charcoal py-14 sm:py-22 lg:py-32"
     >
       <div className="editorial-container">
         {/* Editorial Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-antique-bronze/25">
-          <div className="max-w-2xl space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-8 pb-7 sm:pb-10 border-b border-antique-bronze/25">
+          <div className="max-w-2xl space-y-3 sm:space-y-4">
             <div className="flex items-center gap-3">
               <span className="inline-block w-7 h-px bg-antique-bronze" aria-hidden="true" />
               <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-antique-bronze font-semibold">
@@ -43,32 +84,75 @@ export default function Accommodation({ onSelectRoom }) {
         </div>
 
         {/* Interactive Room Quick-Index Strip */}
-        <nav
-          aria-label="Room category index"
-          className="flex items-center gap-2 overflow-x-auto py-5 border-b border-antique-bronze/20"
-        >
-          {ROOMS.map((room) => {
-            const isActive = activeJump === room.id;
-            return (
-              <button
-                key={room.id}
-                type="button"
-                onClick={() => handleJump(room.id)}
-                className={`shrink-0 inline-flex items-center gap-2.5 px-4 py-2.5 text-xs uppercase tracking-[0.16em] transition-colors duration-200 cursor-pointer border ${
-                  isActive
-                    ? 'bg-deep-charcoal text-warm-ivory border-deep-charcoal'
-                    : 'bg-transparent text-deep-charcoal/80 border-antique-bronze/25 hover:border-deep-charcoal hover:text-deep-charcoal'
-                }`}
-              >
-                <span className="text-sandstone font-semibold">{room.number}</span>
-                <span>{room.name}</span>
-              </button>
-            );
-          })}
-        </nav>
+        <div className="flex items-center justify-between gap-3 py-4 border-b border-antique-bronze/20">
+          <nav
+            aria-label="Room category index"
+            className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 flex-1"
+          >
+            {ROOMS.map((room) => {
+              const isActive = activeJump === room.id;
+              return (
+                <button
+                  key={room.id}
+                  type="button"
+                  onClick={() => handleJump(room.id)}
+                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 text-[11px] sm:text-xs uppercase tracking-[0.14em] transition-colors duration-200 cursor-pointer border ${
+                    isActive
+                      ? 'bg-deep-charcoal text-warm-ivory border-deep-charcoal'
+                      : 'bg-transparent text-deep-charcoal/80 border-antique-bronze/25 hover:border-deep-charcoal hover:text-deep-charcoal'
+                  }`}
+                >
+                  <span className="text-sandstone font-semibold">{room.number}</span>
+                  <span>{room.name}</span>
+                </button>
+              );
+            })}
+          </nav>
 
-        {/* Sequential 01 -> 05 Editorial Room Presentations */}
-        <div>
+          {/* Mobile Prev/Next Quick Arrows */}
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => handleCarouselStep(-1)}
+              aria-label="Previous room category"
+              className="inline-flex items-center justify-center w-9 h-9 border border-antique-bronze/35 bg-warm-ivory text-deep-charcoal hover:border-deep-charcoal cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleCarouselStep(1)}
+              aria-label="Next room category"
+              className="inline-flex items-center justify-center w-9 h-9 border border-antique-bronze/35 bg-warm-ivory text-deep-charcoal hover:border-deep-charcoal cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile (<lg): Horizontal Edge-Peeking Snap Carousel */}
+        <div className="lg:hidden pt-6">
+          <div
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-5 px-5 pb-3 no-scrollbar"
+          >
+            {ROOMS.map((room) => (
+              <MobileRoomCard
+                key={room.id}
+                room={room}
+                onSelectForBooking={onSelectRoom}
+              />
+            ))}
+          </div>
+
+          <p className="mt-2 text-center text-[11px] uppercase tracking-[0.2em] text-antique-bronze font-medium">
+            Swipe horizontally · {ROOMS.find((r) => r.id === activeJump)?.number} of 05
+          </p>
+        </div>
+
+        {/* Desktop (lg+): Grand Sequential 01 -> 05 Editorial Monograph */}
+        <div className="hidden lg:block">
           {ROOMS.map((room) => {
             if (room.image) {
               const currentIdx = photoSpreadIndex++;

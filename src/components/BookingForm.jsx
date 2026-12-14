@@ -7,6 +7,8 @@ import {
   Clock,
   Info,
   MessageCircle,
+  Minus,
+  Plus,
   Users,
 } from 'lucide-react';
 import { CHECK_IN_POLICIES, HOTEL_INFO, ROOMS } from '../data/hotelData';
@@ -60,6 +62,12 @@ export default function BookingForm({ selectedRoom }) {
       return next;
     });
     if (submittedUrl) setSubmittedUrl('');
+  };
+
+  const stepCount = (field, delta, min, max) => {
+    const current = Number(formData[field]) || 0;
+    const next = Math.min(max, Math.max(min, current + delta));
+    handleFieldChange(field, next);
   };
 
   const validate = () => {
@@ -124,75 +132,36 @@ export default function BookingForm({ selectedRoom }) {
   return (
     <section
       id="booking"
-      className="scroll-mt-20 bg-warm-ivory text-deep-charcoal py-20 sm:py-24 lg:py-32"
+      className="scroll-mt-20 bg-warm-ivory text-deep-charcoal py-14 sm:py-22 lg:py-32"
     >
-      <div className="editorial-container space-y-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* Left Column: Direct WhatsApp Booking Narrative & Check-in Policies */}
+      <div className="editorial-container space-y-10 sm:space-y-14">
+        {/* Mobile Header (shown cleanly above the booking form on mobile) */}
+        <div className="lg:hidden space-y-3">
+          <div className="flex items-center gap-3">
+            <span className="inline-block w-7 h-px bg-antique-bronze" aria-hidden="true" />
+            <p className="text-[11px] uppercase tracking-[0.25em] text-antique-bronze font-semibold">
+              Direct Reservations
+            </p>
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl leading-[1.08] text-deep-charcoal font-medium">
+            Enquire Directly With Our Family.
+          </h2>
+          <p className="text-sm leading-relaxed text-deep-charcoal/85">
+            Confirm availability and best direct pricing personally with Hanif & Nasir
+            on WhatsApp ({HOTEL_INFO.whatsappDisplay}).
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-14 items-start">
+          {/* Custom WhatsApp Booking Form — FIRST on mobile, RIGHT on desktop */}
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 space-y-8 min-w-0"
-          >
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="inline-block w-7 h-px bg-antique-bronze" aria-hidden="true" />
-                <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-antique-bronze font-semibold">
-                  Direct Reservations
-                </p>
-              </div>
-              <h2 className="font-display text-3xl sm:text-5xl leading-[1.08] text-deep-charcoal font-medium">
-                Enquire Directly With Our Family.
-              </h2>
-              <p className="text-sm sm:text-base leading-relaxed text-deep-charcoal/85">
-                Every stay at Hotel Nomadic Haveli is confirmed personally by Hanif
-                and Nasir via WhatsApp ({HOTEL_INFO.whatsappDisplay}). Share your
-                preferred dates and room category below to receive live availability,
-                room details, and the best direct pricing.
-              </p>
-            </div>
-
-            {/* Check-In Information Section */}
-            <div
-              id="checkin-info"
-              className="bg-ivory-surface border border-antique-bronze/25 p-6 sm:p-8 space-y-5"
-            >
-              <div className="flex items-center gap-2.5 border-b border-antique-bronze/20 pb-3.5">
-                <Clock className="w-4 h-4 text-antique-bronze" aria-hidden="true" />
-                <h3 className="text-xs uppercase tracking-[0.22em] text-deep-charcoal font-semibold">
-                  Check-In Information & House Notes
-                </h3>
-              </div>
-
-              <dl className="divide-y divide-antique-bronze/15">
-                {CHECK_IN_POLICIES.map((policy) => (
-                  <div
-                    key={policy.label}
-                    className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4"
-                  >
-                    <dt className="text-xs uppercase tracking-[0.14em] text-antique-bronze font-semibold shrink-0">
-                      {policy.label}
-                    </dt>
-                    <dd className="text-sm text-deep-charcoal/90 sm:text-right">
-                      {policy.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </motion.div>
-
-          {/* Right Column: Custom WhatsApp Booking Form */}
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 min-w-0 bg-ivory-surface border border-antique-bronze/30 p-6 sm:p-10"
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="order-1 lg:order-2 lg:col-span-7 min-w-0 bg-ivory-surface border border-antique-bronze/30 p-5 sm:p-10"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 mb-7 border-b border-antique-bronze/20">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-antique-bronze/20">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.22em] text-antique-bronze font-semibold">
                   WhatsApp Reservation Request
@@ -202,12 +171,12 @@ export default function BookingForm({ selectedRoom }) {
                 </h3>
               </div>
               <span className="inline-flex items-center gap-1.5 text-xs text-antique-bronze font-medium">
-                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Direct to {HOTEL_INFO.whatsappDisplay}</span>
               </span>
             </div>
 
-            <form onSubmit={handleSubmit} noValidate className="space-y-6">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5 sm:space-y-6">
               {/* 1. Guest Name */}
               <div>
                 <label
@@ -240,7 +209,7 @@ export default function BookingForm({ selectedRoom }) {
               </div>
 
               {/* 2 & 3. Check-in & Check-out Dates */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
                   <label
                     htmlFor="booking-checkin"
@@ -308,36 +277,54 @@ export default function BookingForm({ selectedRoom }) {
                 </div>
               </div>
 
-              {/* 4 & 5. Adults & Children */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {/* 4 & 5. Adults & Children with Touch Steppers */}
+              <div className="grid grid-cols-2 gap-4 sm:gap-5">
                 <div>
                   <label
                     htmlFor="booking-adults"
-                    className="flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-deep-charcoal font-semibold mb-2"
+                    className="flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-deep-charcoal font-semibold mb-2"
                   >
                     <Users className="w-3.5 h-3.5 text-antique-bronze" aria-hidden="true" />
                     <span>
                       Adults <span className="text-antique-bronze">*</span>
                     </span>
                   </label>
-                  <input
-                    id="booking-adults"
-                    name="adults"
-                    type="number"
-                    min={1}
-                    max={20}
-                    required
-                    value={formData.adults}
-                    onChange={(e) =>
-                      handleFieldChange(
-                        'adults',
-                        e.target.value === '' ? '' : parseInt(e.target.value, 10)
-                      )
-                    }
-                    aria-invalid={Boolean(errors.adults)}
-                    aria-describedby={errors.adults ? 'err-adults' : undefined}
-                    className="w-full bg-warm-ivory border border-antique-bronze/35 focus:border-deep-charcoal px-4 py-3.5 text-sm text-deep-charcoal"
-                  />
+                  <div className="flex items-stretch bg-warm-ivory border border-antique-bronze/35">
+                    <button
+                      type="button"
+                      onClick={() => stepCount('adults', -1, 1, 20)}
+                      aria-label="Decrease adults"
+                      className="w-11 flex items-center justify-center text-deep-charcoal hover:bg-muted-beige/50 transition-colors cursor-pointer"
+                    >
+                      <Minus className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                    <input
+                      id="booking-adults"
+                      name="adults"
+                      type="number"
+                      min={1}
+                      max={20}
+                      required
+                      value={formData.adults}
+                      onChange={(e) =>
+                        handleFieldChange(
+                          'adults',
+                          e.target.value === '' ? '' : parseInt(e.target.value, 10)
+                        )
+                      }
+                      aria-invalid={Boolean(errors.adults)}
+                      aria-describedby={errors.adults ? 'err-adults' : undefined}
+                      className="w-full text-center bg-transparent py-3 text-sm font-medium text-deep-charcoal focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => stepCount('adults', 1, 1, 20)}
+                      aria-label="Increase adults"
+                      className="w-11 flex items-center justify-center text-deep-charcoal hover:bg-muted-beige/50 transition-colors cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
                   {errors.adults && (
                     <p
                       id="err-adults"
@@ -352,28 +339,46 @@ export default function BookingForm({ selectedRoom }) {
                 <div>
                   <label
                     htmlFor="booking-children"
-                    className="flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-deep-charcoal font-semibold mb-2"
+                    className="flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-deep-charcoal font-semibold mb-2"
                   >
                     <Users className="w-3.5 h-3.5 text-antique-bronze" aria-hidden="true" />
                     <span>Children</span>
                   </label>
-                  <input
-                    id="booking-children"
-                    name="children"
-                    type="number"
-                    min={0}
-                    max={15}
-                    value={formData.children}
-                    onChange={(e) =>
-                      handleFieldChange(
-                        'children',
-                        e.target.value === '' ? 0 : parseInt(e.target.value, 10)
-                      )
-                    }
-                    aria-invalid={Boolean(errors.children)}
-                    aria-describedby={errors.children ? 'err-children' : undefined}
-                    className="w-full bg-warm-ivory border border-antique-bronze/35 focus:border-deep-charcoal px-4 py-3.5 text-sm text-deep-charcoal"
-                  />
+                  <div className="flex items-stretch bg-warm-ivory border border-antique-bronze/35">
+                    <button
+                      type="button"
+                      onClick={() => stepCount('children', -1, 0, 15)}
+                      aria-label="Decrease children"
+                      className="w-11 flex items-center justify-center text-deep-charcoal hover:bg-muted-beige/50 transition-colors cursor-pointer"
+                    >
+                      <Minus className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                    <input
+                      id="booking-children"
+                      name="children"
+                      type="number"
+                      min={0}
+                      max={15}
+                      value={formData.children}
+                      onChange={(e) =>
+                        handleFieldChange(
+                          'children',
+                          e.target.value === '' ? 0 : parseInt(e.target.value, 10)
+                        )
+                      }
+                      aria-invalid={Boolean(errors.children)}
+                      aria-describedby={errors.children ? 'err-children' : undefined}
+                      className="w-full text-center bg-transparent py-3 text-sm font-medium text-deep-charcoal focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => stepCount('children', 1, 0, 15)}
+                      aria-label="Increase children"
+                      className="w-11 flex items-center justify-center text-deep-charcoal hover:bg-muted-beige/50 transition-colors cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
                   {errors.children && (
                     <p
                       id="err-children"
@@ -387,7 +392,7 @@ export default function BookingForm({ selectedRoom }) {
               </div>
 
               {/* 6 & 8. Preferred Accommodation & Contact Preference */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
                   <label
                     htmlFor="booking-room"
@@ -471,7 +476,7 @@ export default function BookingForm({ selectedRoom }) {
                 <button
                   type="button"
                   onClick={() => setShowPreview((p) => !p)}
-                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-antique-bronze hover:text-deep-charcoal font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-antique-bronze hover:text-deep-charcoal font-semibold cursor-pointer py-1"
                 >
                   <Info className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>
@@ -492,7 +497,7 @@ export default function BookingForm({ selectedRoom }) {
               <div className="pt-2 space-y-4">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-deep-charcoal hover:bg-antique-bronze text-warm-ivory text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold py-4 px-7 transition-colors duration-200 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2.5 bg-deep-charcoal hover:bg-antique-bronze text-warm-ivory text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold py-4 px-6 transition-colors duration-200 cursor-pointer"
                 >
                   <span>Submit Booking Enquiry</span>
                   <ArrowUpRight className="w-4 h-4 text-sandstone" aria-hidden="true" />
@@ -517,7 +522,7 @@ export default function BookingForm({ selectedRoom }) {
                       href={submittedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="shrink-0 inline-flex items-center gap-1.5 bg-sandstone text-deep-charcoal text-xs uppercase tracking-[0.16em] font-semibold px-4 py-2.5 hover:bg-desert-gold transition-colors"
+                      className="shrink-0 inline-flex items-center justify-center gap-1.5 bg-sandstone text-deep-charcoal text-xs uppercase tracking-[0.16em] font-semibold px-4 py-2.5 hover:bg-desert-gold transition-colors"
                     >
                       <span>Open WhatsApp</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -526,6 +531,62 @@ export default function BookingForm({ selectedRoom }) {
                 )}
               </div>
             </form>
+          </motion.div>
+
+          {/* Left Desktop / Second Mobile Column: Narrative & Check-in Policies */}
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="order-2 lg:order-1 lg:col-span-5 space-y-8 min-w-0"
+          >
+            <div className="hidden lg:block space-y-4">
+              <div className="flex items-center gap-3">
+                <span className="inline-block w-7 h-px bg-antique-bronze" aria-hidden="true" />
+                <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-antique-bronze font-semibold">
+                  Direct Reservations
+                </p>
+              </div>
+              <h2 className="font-display text-3xl sm:text-5xl leading-[1.08] text-deep-charcoal font-medium">
+                Enquire Directly With Our Family.
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-deep-charcoal/85">
+                Every stay at Hotel Nomadic Haveli is confirmed personally by Hanif
+                and Nasir via WhatsApp ({HOTEL_INFO.whatsappDisplay}). Share your
+                preferred dates and room category to receive live availability,
+                room details, and the best direct pricing.
+              </p>
+            </div>
+
+            {/* Check-In Information Section */}
+            <div
+              id="checkin-info"
+              className="bg-ivory-surface border border-antique-bronze/25 p-5 sm:p-8 space-y-4 sm:space-y-5"
+            >
+              <div className="flex items-center gap-2.5 border-b border-antique-bronze/20 pb-3.5">
+                <Clock className="w-4 h-4 text-antique-bronze shrink-0" aria-hidden="true" />
+                <h3 className="text-xs uppercase tracking-[0.2em] text-deep-charcoal font-semibold">
+                  Check-In Information & House Notes
+                </h3>
+              </div>
+
+              <dl className="divide-y divide-antique-bronze/15">
+                {CHECK_IN_POLICIES.map((policy) => (
+                  <div
+                    key={policy.label}
+                    className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"
+                  >
+                    <dt className="text-[11px] uppercase tracking-[0.14em] text-antique-bronze font-semibold shrink-0">
+                      {policy.label}
+                    </dt>
+                    <dd className="text-sm text-deep-charcoal/90 sm:text-right">
+                      {policy.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </motion.div>
         </div>
       </div>

@@ -9,9 +9,9 @@ export default function Restaurant() {
   return (
     <section
       id="dining"
-      className="scroll-mt-20 bg-deep-charcoal text-warm-ivory py-20 sm:py-24 lg:py-32 border-b border-sandstone/15"
+      className="scroll-mt-20 bg-deep-charcoal text-warm-ivory py-14 sm:py-22 lg:py-32 border-b border-sandstone/15"
     >
-      <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
         {/* Sunset Rooftop Photography */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 24 }}
@@ -42,7 +42,7 @@ export default function Restaurant() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5 min-w-0 space-y-6"
+          className="lg:col-span-5 min-w-0 space-y-5 sm:space-y-6"
         >
           <div className="flex items-center gap-3">
             <span className="inline-block w-7 h-px bg-sandstone" aria-hidden="true" />
@@ -63,16 +63,16 @@ export default function Restaurant() {
           </p>
 
           {/* Culinary Highlights */}
-          <div className="pt-2 space-y-3">
+          <div className="pt-1 space-y-3">
             <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-sandstone font-semibold">
               <UtensilsCrossed className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Kitchen & Terrace Offerings</span>
             </div>
-            <ul className="flex flex-wrap gap-2.5">
+            <ul className="flex flex-wrap gap-2">
               {RESTAURANT_HIGHLIGHTS.map((item) => (
                 <li
                   key={item}
-                  className="border border-sandstone/30 bg-charcoal-elevated/80 px-3.5 py-2 text-xs tracking-[0.06em] text-warm-ivory/95"
+                  className="border border-sandstone/30 bg-charcoal-elevated/80 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs tracking-[0.05em] text-warm-ivory/95"
                 >
                   {item}
                 </li>
@@ -80,11 +80,11 @@ export default function Restaurant() {
             </ul>
           </div>
 
-          <div className="pt-3">
+          <div className="pt-2">
             <button
               type="button"
               onClick={openWhatsAppDiningEnquiry}
-              className="inline-flex items-center justify-center gap-2.5 bg-sandstone hover:bg-desert-gold text-deep-charcoal text-xs uppercase tracking-[0.18em] font-semibold px-7 py-4 transition-colors duration-200 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-sandstone hover:bg-desert-gold text-deep-charcoal text-xs uppercase tracking-[0.18em] font-semibold px-7 py-4 transition-colors duration-200 cursor-pointer"
             >
               <span>Enquire on WhatsApp</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

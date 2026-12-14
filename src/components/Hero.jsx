@@ -26,7 +26,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={containerRef}
-      className="relative min-h-[650px] h-[100svh] max-h-[1040px] w-full flex items-end overflow-hidden bg-charcoal-deep"
+      className="relative min-h-[600px] h-[100svh] max-h-[1040px] w-full flex items-end overflow-hidden bg-charcoal-deep"
     >
       {/* Full-bleed background photograph with subtle settle + scroll parallax */}
       <motion.div
@@ -39,7 +39,7 @@ export default function Hero() {
           initial={prefersReduced ? false : { scale: 1.07 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-[64%_center] sm:object-center"
         />
       </motion.div>
 
@@ -49,7 +49,7 @@ export default function Hero() {
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(23,20,17,0.65) 0%, rgba(23,20,17,0.24) 34%, rgba(23,20,17,0.72) 66%, rgba(23,20,17,0.95) 100%)',
+            'linear-gradient(180deg, rgba(23,20,17,0.68) 0%, rgba(23,20,17,0.20) 34%, rgba(23,20,17,0.74) 64%, rgba(23,20,17,0.96) 100%)',
         }}
       />
       <div
@@ -57,14 +57,14 @@ export default function Hero() {
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at 20% 78%, rgba(23,20,17,0.78) 0%, rgba(23,20,17,0) 64%)',
+            'radial-gradient(circle at 20% 78%, rgba(23,20,17,0.82) 0%, rgba(23,20,17,0) 66%)',
         }}
       />
 
       {/* Editorial Hero Foreground */}
       <motion.div
         style={prefersReduced ? undefined : { opacity: contentOpacity }}
-        className="relative z-20 w-full pb-10 pt-28 sm:pb-14 md:pb-16 lg:pb-20"
+        className="relative z-20 w-full pb-8 pt-24 sm:pb-14 md:pb-16 lg:pb-20"
       >
         <div className="editorial-container flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-12">
           <div className="max-w-3xl">
@@ -72,13 +72,13 @@ export default function Hero() {
               initial={prefersReduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5"
+              className="flex items-center gap-2.5 sm:gap-3 mb-3.5 sm:mb-5"
             >
               <span
                 className="inline-block w-5 sm:w-8 h-px bg-sandstone shrink-0"
                 aria-hidden="true"
               />
-              <p className="text-[10px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.26em] text-sandstone font-semibold">
+              <p className="text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.26em] text-sandstone font-semibold">
                 A Heritage Stay Inside Jaisalmer Fort
               </p>
             </motion.div>
@@ -87,7 +87,7 @@ export default function Hero() {
               initial={prefersReduced ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-[2.25rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.65rem] leading-[1.04] tracking-[-0.015em] text-warm-ivory font-medium"
+              className="font-display text-[2.35rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] xl:text-[4.65rem] leading-[1.03] tracking-[-0.015em] text-warm-ivory font-medium"
             >
               Where Golden History Meets the Spirit of Travel.
             </motion.h1>
@@ -96,39 +96,53 @@ export default function Hero() {
               initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-base md:text-[1.0625rem] leading-relaxed text-muted-beige/95 font-light"
+              className="mt-3.5 sm:mt-5 max-w-xl text-sm sm:text-base md:text-[1.0625rem] leading-relaxed text-muted-beige/95 font-light"
             >
               Discover the timeless charm of Jaisalmer through authentic hospitality,
               heritage architecture and unforgettable desert experiences.
             </motion.p>
 
+            {/* Mobile: clean 2-column button grid; Desktop: editorial inline buttons */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4"
+              className="mt-6 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4"
             >
               <button
                 type="button"
                 onClick={() => scrollToSection('#accommodation')}
-                className="inline-flex items-center justify-center gap-2.5 bg-sandstone hover:bg-desert-gold text-deep-charcoal text-xs uppercase tracking-[0.18em] font-semibold px-6 sm:px-7 py-4 transition-colors duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-sandstone hover:bg-desert-gold text-deep-charcoal text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] font-semibold px-3.5 sm:px-7 py-3.5 sm:py-4 transition-colors duration-200 cursor-pointer whitespace-nowrap"
               >
-                <span>Explore Our Stay</span>
-                <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Explore Stay</span>
+                <ArrowDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={() => scrollToSection('#booking')}
-                className="inline-flex items-center justify-center gap-2.5 border border-warm-ivory/45 hover:border-sandstone bg-charcoal-deep/45 hover:bg-charcoal-deep/75 text-warm-ivory text-xs uppercase tracking-[0.18em] font-semibold px-6 sm:px-7 py-4 transition-colors duration-200 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 border border-warm-ivory/45 hover:border-sandstone bg-charcoal-deep/55 hover:bg-charcoal-deep/80 text-warm-ivory text-[11px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] font-semibold px-3.5 sm:px-7 py-3.5 sm:py-4 transition-colors duration-200 cursor-pointer whitespace-nowrap"
               >
-                <span>Book Your Stay</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-sandstone" aria-hidden="true" />
+                <span>Book Stay</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-sandstone shrink-0" aria-hidden="true" />
               </button>
             </motion.div>
+
+            {/* Subtle mobile scroll hint */}
+            <div className="mt-6 flex items-center justify-center sm:hidden">
+              <button
+                type="button"
+                onClick={() => scrollToSection('#story')}
+                aria-label="Scroll to heritage story"
+                className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-muted-beige/70 py-1"
+              >
+                <span>Scroll to explore</span>
+                <ArrowDown className="w-3 h-3 text-sandstone animate-bounce" aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
-          {/* Subtle Scroll Indicator */}
+          {/* Subtle Desktop Scroll Indicator */}
           <motion.div
             initial={prefersReduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}

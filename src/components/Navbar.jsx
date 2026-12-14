@@ -59,26 +59,26 @@ export default function Navbar({ isOverlayOpen = false }) {
         aria-hidden={mobileOpen}
         className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
           scrolled
-            ? 'bg-deep-charcoal/94 backdrop-blur-md border-b border-sandstone/20 py-3.5'
-            : 'bg-gradient-to-b from-charcoal-deep/80 via-charcoal-deep/40 to-transparent py-4 sm:py-5 md:py-6'
+            ? 'bg-deep-charcoal/95 backdrop-blur-md border-b border-sandstone/20 py-3 sm:py-3.5'
+            : 'bg-gradient-to-b from-charcoal-deep/82 via-charcoal-deep/40 to-transparent py-4 sm:py-5 md:py-6'
         }`}
       >
-        <div className="editorial-container flex items-center justify-between gap-4">
+        <div className="editorial-container flex items-center justify-between gap-2 sm:gap-3">
           {/* Left Wordmark */}
           <a
             href="#hero"
             onClick={(e) => handleLinkClick(e, '#hero')}
             tabIndex={mobileOpen ? -1 : undefined}
-            className="group flex items-center gap-3 text-warm-ivory shrink-0"
+            className="group flex items-center gap-2 sm:gap-3 text-warm-ivory shrink-0"
             aria-label="Hotel Nomadic Haveli — Back to top"
           >
             <svg
-              width="26"
-              height="30"
+              width="20"
+              height="24"
               viewBox="0 0 28 32"
               fill="none"
               aria-hidden="true"
-              className="text-sandstone transition-transform duration-300 group-hover:scale-105 shrink-0"
+              className="text-sandstone transition-transform duration-300 group-hover:scale-105 shrink-0 sm:w-[26px] sm:h-[30px]"
             >
               <path
                 d="M3 30V13.5C3 7.8 14 2.5 14 2.5C14 2.5 25 7.8 25 13.5V30"
@@ -101,10 +101,10 @@ export default function Navbar({ isOverlayOpen = false }) {
               />
             </svg>
             <div className="flex flex-col">
-              <span className="font-display text-base sm:text-lg md:text-xl tracking-[0.12em] uppercase text-warm-ivory leading-none font-medium">
+              <span className="font-display text-[13.5px] sm:text-lg md:text-xl tracking-[0.06em] sm:tracking-[0.12em] uppercase text-warm-ivory leading-none font-medium whitespace-nowrap">
                 Hotel Nomadic Haveli
               </span>
-              <span className="text-[10px] tracking-[0.24em] uppercase text-sandstone/90 mt-1 leading-none">
+              <span className="text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.24em] uppercase text-sandstone/90 mt-1 leading-none">
                 Jaisalmer Fort
               </span>
             </div>
@@ -127,8 +127,18 @@ export default function Navbar({ isOverlayOpen = false }) {
             ))}
           </nav>
 
-          {/* Desktop CTA + Mobile Menu Toggle */}
-          <div className="flex items-center gap-3">
+          {/* Actions: Compact Mobile Book CTA + Desktop CTA + Mobile Menu Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <a
+              href="#booking"
+              onClick={(e) => handleLinkClick(e, '#booking')}
+              tabIndex={mobileOpen ? -1 : undefined}
+              className="sm:hidden inline-flex items-center gap-1 bg-sandstone hover:bg-desert-gold text-deep-charcoal text-[10px] uppercase tracking-[0.12em] font-bold px-2.5 py-2 transition-colors duration-200 whitespace-nowrap"
+            >
+              <span>Book</span>
+              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+            </a>
+
             <a
               href="#booking"
               onClick={(e) => handleLinkClick(e, '#booking')}
@@ -145,9 +155,9 @@ export default function Navbar({ isOverlayOpen = false }) {
               tabIndex={mobileOpen ? -1 : undefined}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-warm-ivory/30 text-warm-ivory hover:border-sandstone hover:text-sandstone transition-colors duration-200 cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 border border-warm-ivory/30 text-warm-ivory hover:border-sandstone hover:text-sandstone transition-colors duration-200 cursor-pointer"
             >
-              <Menu className="w-5 h-5" aria-hidden="true" />
+              <Menu className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -161,7 +171,7 @@ export default function Navbar({ isOverlayOpen = false }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 bg-deep-charcoal text-warm-ivory flex flex-col justify-between overflow-y-auto px-6 py-6 lg:hidden"
+            className="fixed inset-0 z-50 bg-deep-charcoal text-warm-ivory flex flex-col justify-between overflow-y-auto px-6 py-5 lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
@@ -185,7 +195,7 @@ export default function Navbar({ isOverlayOpen = false }) {
               </button>
             </div>
 
-            <nav aria-label="Mobile Menu Links" className="my-6 flex flex-col gap-1.5">
+            <nav aria-label="Mobile Menu Links" className="my-5 flex flex-col gap-1">
               {NAV_LINKS.map((item, idx) => (
                 <motion.a
                   key={item.href}

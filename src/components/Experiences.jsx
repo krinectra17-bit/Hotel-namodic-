@@ -11,20 +11,20 @@ export default function Experiences() {
   return (
     <section
       id="experiences"
-      className="scroll-mt-20 bg-warm-ivory text-deep-charcoal py-20 sm:py-24 lg:py-32"
+      className="scroll-mt-20 bg-warm-ivory text-deep-charcoal py-14 sm:py-22 lg:py-32"
     >
       <div className="editorial-container">
         {/* Top Editorial Intro + Authentic Guest Rooftop Image */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
           {/* Left Sticky Story & Photo */}
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6 space-y-7 min-w-0"
+            className="lg:col-span-6 space-y-6 min-w-0"
           >
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               <div className="flex items-center gap-3">
                 <span className="inline-block w-7 h-px bg-antique-bronze" aria-hidden="true" />
                 <p className="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-antique-bronze font-semibold">
@@ -48,7 +48,7 @@ export default function Experiences() {
                 loading="lazy"
                 className="w-full aspect-[4/3] object-cover"
               />
-              <figcaption className="bg-deep-charcoal text-muted-beige px-5 py-3.5 text-xs tracking-[0.04em] flex items-center justify-between gap-4">
+              <figcaption className="bg-deep-charcoal text-muted-beige px-4 sm:px-5 py-3.5 text-xs tracking-[0.04em] flex items-center justify-between gap-4">
                 <span>
                   Shared stories and sunrise preparations on the rooftop before heading
                   into the dunes.
@@ -57,7 +57,8 @@ export default function Experiences() {
               </figcaption>
             </figure>
 
-            <div>
+            {/* Desktop CTA */}
+            <div className="hidden lg:block">
               <button
                 type="button"
                 onClick={() => openWhatsAppDesertEnquiry()}
@@ -89,7 +90,7 @@ export default function Experiences() {
                       type="button"
                       onClick={() => setActiveIndex(isOpen ? -1 : idx)}
                       aria-expanded={isOpen}
-                      className="w-full py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                      className="w-full py-5 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer group"
                     >
                       <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
                         <span className="font-display text-2xl sm:text-3xl text-antique-bronze/80 font-medium shrink-0">
@@ -117,14 +118,14 @@ export default function Experiences() {
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <div className="pl-10 sm:pl-14 pb-7 pr-2 space-y-4">
+                          <div className="pl-9 sm:pl-14 pb-6 pr-2 space-y-3.5">
                             <p className="text-sm sm:text-base leading-relaxed text-deep-charcoal/85">
                               {exp.description}
                             </p>
                             <button
                               type="button"
                               onClick={() => openWhatsAppDesertEnquiry(exp.title)}
-                              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-antique-bronze hover:text-deep-charcoal transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-antique-bronze hover:text-deep-charcoal transition-colors cursor-pointer py-1"
                             >
                               <span>Enquire on WhatsApp</span>
                               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -138,7 +139,19 @@ export default function Experiences() {
               })}
             </div>
 
-            <div className="mt-8 bg-ivory-surface border border-antique-bronze/20 p-6">
+            {/* Mobile CTA positioned right below the experiences list */}
+            <div className="mt-6 lg:hidden">
+              <button
+                type="button"
+                onClick={() => openWhatsAppDesertEnquiry()}
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-deep-charcoal hover:bg-antique-bronze text-warm-ivory text-xs uppercase tracking-[0.18em] font-semibold px-6 py-4 transition-colors duration-200 cursor-pointer"
+              >
+                <span>Plan Your Desert Experience</span>
+                <ArrowUpRight className="w-4 h-4 text-sandstone" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mt-6 sm:mt-8 bg-ivory-surface border border-antique-bronze/20 p-5 sm:p-6">
               <p className="text-[11px] uppercase tracking-[0.2em] text-antique-bronze font-semibold">
                 Tailored Directly With Our Hosts
               </p>

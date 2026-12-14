@@ -7,10 +7,10 @@ export default function Highlights() {
   return (
     <section
       id="highlights"
-      className="scroll-mt-20 bg-deep-charcoal text-warm-ivory py-20 sm:py-24 lg:py-28 border-y border-sandstone/15"
+      className="scroll-mt-20 bg-deep-charcoal text-warm-ivory py-14 sm:py-22 lg:py-28 border-y border-sandstone/15"
     >
-      <div className="editorial-container space-y-12 sm:space-y-16">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-sandstone/20">
+      <div className="editorial-container space-y-10 sm:space-y-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-sandstone/20">
           <div className="max-w-2xl space-y-3">
             <div className="flex items-center gap-3">
               <span className="inline-block w-7 h-px bg-sandstone" aria-hidden="true" />
@@ -29,8 +29,8 @@ export default function Highlights() {
           </p>
         </div>
 
-        {/* 6 Architectural Advantages Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-sandstone/20">
+        {/* 6 Architectural Advantages Grid — crisp 2-col on mobile, 3-col on desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 border-t border-l border-sandstone/20">
           {PROPERTY_HIGHLIGHTS.map((item, idx) => (
             <motion.div
               key={item.number}
@@ -42,16 +42,16 @@ export default function Highlights() {
                 delay: prefersReduced ? 0 : idx * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="p-7 sm:p-9 border-r border-b border-sandstone/20 flex flex-col justify-between gap-5 bg-deep-charcoal hover:bg-charcoal-elevated/60 transition-colors duration-300"
+              className="p-4 sm:p-7 lg:p-9 border-r border-b border-sandstone/20 flex flex-col justify-between gap-3 sm:gap-5 bg-deep-charcoal hover:bg-charcoal-elevated/60 transition-colors duration-300"
             >
-              <span className="font-display text-4xl sm:text-[2.75rem] text-sandstone leading-none font-medium">
+              <span className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] text-sandstone leading-none font-medium">
                 {item.number}
               </span>
-              <div className="space-y-2">
-                <h3 className="text-xs sm:text-sm uppercase tracking-[0.18em] text-warm-ivory font-semibold">
+              <div className="space-y-1.5 sm:space-y-2">
+                <h3 className="text-[11px] sm:text-xs lg:text-sm uppercase tracking-[0.12em] sm:tracking-[0.18em] text-warm-ivory font-semibold leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-muted-beige/85">
+                <p className="text-xs sm:text-sm lg:text-base leading-relaxed text-muted-beige/85">
                   {item.description}
                 </p>
               </div>
