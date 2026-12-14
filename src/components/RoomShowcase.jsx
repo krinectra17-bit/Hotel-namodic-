@@ -96,7 +96,7 @@ export function MobileRoomCard({ room, onSelectForBooking }) {
               src={room.image}
               alt={room.imageAlt}
               loading="eager"
-              className="w-full aspect-[4/3] object-cover"
+              className={`w-full ${room.aspectClass || 'aspect-[4/3]'} object-cover`}
             />
             <div className="absolute top-3 left-3 bg-deep-charcoal/90 text-sandstone px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-semibold">
               {room.number} / Heritage Stay
@@ -201,7 +201,7 @@ export function FeaturedRoomSpread({ room, index, onSelectForBooking }) {
             src={room.image}
             alt={room.imageAlt}
             loading="lazy"
-            className="w-full aspect-[4/3] object-cover"
+            className={`w-full ${room.aspectClass || 'aspect-[4/3]'} object-cover`}
           />
           <div className="absolute top-4 left-4 bg-deep-charcoal/90 text-sandstone px-3.5 py-1.5 text-[11px] uppercase tracking-[0.22em] font-semibold">
             {room.number} / Heritage Stay

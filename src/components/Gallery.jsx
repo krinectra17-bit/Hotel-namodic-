@@ -141,9 +141,7 @@ export default function Gallery({ onLightboxToggle }) {
                     src={item.src}
                     alt={`${item.title} — ${item.caption}`}
                     loading="lazy"
-                    className={`w-full ${
-                      selectedCategory === 'All' ? item.aspectClass : 'aspect-[4/3]'
-                    } object-cover`}
+                    className={`w-full ${item.aspectClass || 'aspect-[4/3]'} object-cover`}
                   />
 
                   {/* Always-visible expand indicator on touch/mobile; rich hover scrim on desktop */}

@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { HOTEL_IMAGES, HOTEL_INFO } from '../data/hotelData';
+import { ArrowDown, MapPin } from 'lucide-react';
+import { HOTEL_INFO } from '../data/hotelData';
 
 const HERITAGE_FACTS = [
   {
@@ -23,6 +24,11 @@ const HERITAGE_FACTS = [
 export default function Introduction() {
   const prefersReduced = useReducedMotion();
 
+  const scrollTo = (selector) => {
+    const el = document.querySelector(selector);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <section
       id="story"
@@ -35,7 +41,7 @@ export default function Introduction() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5 space-y-5 sm:space-y-6 min-w-0 order-1"
+          className="lg:col-span-6 space-y-5 sm:space-y-6 min-w-0"
         >
           <div className="flex items-center gap-3">
             <span className="inline-block w-7 h-px bg-antique-bronze" aria-hidden="true" />
@@ -48,24 +54,6 @@ export default function Introduction() {
             Not Just a Place to Stay. A Story to Experience.
           </h2>
 
-          {/* Mobile-only inline photo preview so mobile readers immediately see architecture alongside title */}
-          <div className="lg:hidden pt-1">
-            <figure className="relative overflow-hidden border border-antique-bronze/20 bg-muted-beige/40">
-              <img
-                src={HOTEL_IMAGES.exteriorTower}
-                alt="Carved golden sandstone upper jharokha gallery and balconies of heritage haveli architecture in Jaisalmer"
-                loading="lazy"
-                className="w-full aspect-[4/3] object-cover"
-              />
-              <figcaption className="bg-deep-charcoal text-warm-ivory px-4 py-3 text-xs leading-relaxed">
-                <span className="text-sandstone uppercase tracking-[0.18em] font-semibold block text-[10px]">
-                  Inside Sonar Quila · Living Fort
-                </span>
-                Hand-chiseled golden sandstone jharokhas near the historic Jain Temples.
-              </figcaption>
-            </figure>
-          </div>
-
           <p className="text-sm sm:text-[1.0625rem] leading-[1.75] text-deep-charcoal/85 font-normal">
             Nestled within the timeless walls of Jaisalmer Fort, Hotel Nomadic Haveli
             offers an opportunity to experience the Golden City from within its living
@@ -73,7 +61,7 @@ export default function Introduction() {
             Rajasthani warmth, authentic hospitality and the spirit of exploration.
           </p>
 
-          {/* Compact 2x2 Heritage Provenance Ledger even on 360px mobile */}
+          {/* Compact 2x2 Heritage Provenance Ledger */}
           <dl className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-4 pt-5 border-t border-antique-bronze/25">
             {HERITAGE_FACTS.map((fact) => (
               <div key={fact.label} className="space-y-1">
@@ -88,37 +76,96 @@ export default function Introduction() {
           </dl>
         </motion.div>
 
-        {/* Desktop Asymmetric Heritage Architecture Photography */}
+        {/* Sculpted Heritage Jharokha Architectural Provenance Monolith */}
         <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 28 }}
+          initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:block lg:col-span-7 min-w-0 order-2"
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-6 min-w-0"
         >
           <div className="relative">
             <div
               aria-hidden="true"
-              className="absolute -top-4 -right-4 w-2/3 h-2/3 border border-sandstone/45 pointer-events-none"
+              className="hidden sm:block absolute -top-3.5 -right-3.5 w-full h-full border border-sandstone/45 pointer-events-none"
             />
 
-            <figure className="relative photo-zoom-frame overflow-hidden bg-muted-beige/40">
-              <img
-                src={HOTEL_IMAGES.exteriorTower}
-                alt="Carved golden sandstone upper jharokha gallery and balconies of heritage haveli architecture in Jaisalmer"
-                loading="lazy"
-                className="w-full aspect-[4/3] object-cover"
-              />
-            </figure>
+            <div className="relative bg-deep-charcoal text-warm-ivory p-7 sm:p-10 lg:p-12 border border-sandstone/30 flex flex-col items-center text-center space-y-6">
+              {/* Triple-Arch Rajasthani Jharokha Vector Line Crest */}
+              <svg
+                width="108"
+                height="92"
+                viewBox="0 0 108 92"
+                fill="none"
+                aria-hidden="true"
+                className="text-sandstone"
+              >
+                <path
+                  d="M14 84V44C14 31 24 22 24 22C24 22 34 31 34 44V84"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeOpacity="0.65"
+                />
+                <path
+                  d="M40 84V34C40 19 54 8 54 8C54 8 68 19 68 34V84"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="M47 84V39C47 28 54 21 54 21C54 21 61 28 61 39V84"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  strokeOpacity="0.5"
+                />
+                <path
+                  d="M74 84V44C74 31 84 22 84 22C84 22 94 31 94 44V84"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                  strokeOpacity="0.65"
+                />
+                <line
+                  x1="6"
+                  y1="84"
+                  x2="102"
+                  y2="84"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                />
+                <circle cx="54" cy="4" r="2" fill="currentColor" />
+              </svg>
 
-            <div className="relative z-10 -mt-12 ml-6 max-w-md bg-deep-charcoal text-warm-ivory p-6 border border-sandstone/25">
-              <p className="text-[10px] uppercase tracking-[0.24em] text-sandstone font-semibold">
-                Inside Sonar Quila · Living Fort
-              </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-beige/90">
-                Hand-chiseled golden sandstone jharokhas, quiet fort lanes near the historic
-                Jain Temples, and genuine desert hospitality passed down locally.
-              </p>
+              <div className="space-y-3 max-w-md">
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-sandstone font-semibold">
+                  Inside Sonar Quila · Living Fort
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl text-warm-ivory font-medium leading-snug">
+                  “A home inside golden sandstone walls, shared by our family since 2019.”
+                </h3>
+                <p className="flex items-start justify-center gap-2 text-xs sm:text-sm text-muted-beige/85 leading-relaxed pt-1">
+                  <MapPin className="w-4 h-4 text-sandstone shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>
+                    Fort Road, Near Jain Temples, Khejer Para, Manak Chowk, Amar Sagar Pol
+                  </span>
+                </p>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => scrollTo('#accommodation')}
+                  className="inline-flex items-center gap-2 bg-sandstone hover:bg-desert-gold text-deep-charcoal text-[11px] uppercase tracking-[0.18em] font-semibold px-5 py-3 transition-colors cursor-pointer"
+                >
+                  <span>Explore Rooms</span>
+                  <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollTo('#gallery')}
+                  className="inline-flex items-center gap-2 border border-sandstone/40 hover:border-sandstone text-warm-ivory text-[11px] uppercase tracking-[0.18em] font-semibold px-5 py-3 transition-colors cursor-pointer"
+                >
+                  <span>View Gallery</span>
+                </button>
+              </div>
             </div>
           </div>
         </motion.div>

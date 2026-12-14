@@ -1,21 +1,19 @@
-import heroFortRooftop from '../assets/images/hero-rooftop-fort.webp';
-import exteriorTower from '../assets/images/exterior-tower.webp';
-import exteriorFacade from '../assets/images/exterior-facade.webp';
-import roomStandard from '../assets/images/room-standard.webp';
-import roomDeluxe from '../assets/images/room-deluxe.webp';
-import roomFamily from '../assets/images/room-family.webp';
-import restaurantSunset from '../assets/images/restaurant-sunset.webp';
-import guestsRooftop from '../assets/images/guests-rooftop.webp';
+import fortNightPanorama from '../assets/images/fort-night-panorama.webp';
+import rooftopTerraceCafe from '../assets/images/rooftop-terrace-cafe.webp';
+import roomStandardJharokha from '../assets/images/room-standard-jharokha.webp';
+import roomDeluxeSuite from '../assets/images/room-deluxe-suite.webp';
+import roomFamilyBunks from '../assets/images/room-family-bunks.webp';
+import desertCampCampfire from '../assets/images/desert-camp-campfire.webp';
+import desertCampDay from '../assets/images/desert-camp-day.webp';
 
 export const HOTEL_IMAGES = {
-  heroFortRooftop,
-  exteriorTower,
-  exteriorFacade,
-  roomStandard,
-  roomDeluxe,
-  roomFamily,
-  restaurantSunset,
-  guestsRooftop,
+  fortNightPanorama,
+  rooftopTerraceCafe,
+  roomStandardJharokha,
+  roomDeluxeSuite,
+  roomFamilyBunks,
+  desertCampCampfire,
+  desertCampDay,
 };
 
 export const HOTEL_INFO = {
@@ -57,6 +55,7 @@ export const ROOMS = [
     ],
     image: null,
     imageAlt: null,
+    aspectClass: 'aspect-[4/3]',
     photoNote:
       'Authentic room photographs shared directly on WhatsApp upon enquiry.',
   },
@@ -64,32 +63,33 @@ export const ROOMS = [
     number: '02',
     id: 'standard-double',
     name: 'Standard Double Room',
-    subtitle: 'Hand-Cut Stone & Traditional Woodcraft',
+    subtitle: 'Jharokha Alcove & Golden Heritage Walls',
     description:
-      'Wrapped in rough-hewn golden Jaisalmer sandstone, carved wooden furnishings, and warm desert textiles, our Standard Double Room balances traditional Rajasthani character with restful comfort.',
+      'Adorned with warm golden plaster, a Rajasthani hand-carved window jharokha cushioned with ethnic bolsters, and glowing stained-glass lighting for restful fort living.',
     bedConfiguration: 'One double bed',
     size: null,
-    viewInfo: 'Heritage haveli setting',
+    viewInfo: 'Traditional haveli window seating alcove',
     amenities: [
       'Traditional Rajasthani interiors',
       'Private bathroom',
       'Seating area',
       'Free Wi-Fi',
     ],
-    image: roomStandard,
+    image: roomStandardJharokha,
     imageAlt:
-      'Standard Double Room at Hotel Nomadic Haveli featuring rough-hewn sandstone walls, a carved wooden armchair, and a traditional Rajasthani rug',
+      'Standard Double Room at Hotel Nomadic Haveli featuring golden heritage walls, a cushioned Rajasthani jharokha window seating nook, double bed, and mosaic pendant lamp',
+    aspectClass: 'aspect-[4/3]',
   },
   {
     number: '03',
     id: 'deluxe-double',
     name: 'Deluxe Double Room',
-    subtitle: 'Carved Jharokha Alcoves & Haveli Views',
+    subtitle: 'Arched Windows, Double & Twin Quarters',
     description:
-      'Framed by twin hand-carved sandstone jharokha window seats adorned with cushioned bolsters, the Deluxe Double Room invites slow mornings overlooking historic fort stonework with modern climate comfort.',
+      'Generously proportioned with both a carved wooden double bed and an extra twin bed, triple-arched sunlit windows, heritage lounge armchairs, and glowing brass lanterns.',
     bedConfiguration: 'Double or twin-bed configuration',
     size: null,
-    viewInfo: 'Balcony and available fort views',
+    viewInfo: 'Balcony and available views',
     amenities: [
       'Double or twin-bed configuration',
       'A/C',
@@ -97,9 +97,10 @@ export const ROOMS = [
       'Electric kettle',
       'Balcony and available views',
     ],
-    image: roomDeluxe,
+    image: roomDeluxeSuite,
     imageAlt:
-      'Deluxe Double Room at Hotel Nomadic Haveli with twin carved sandstone jharokha seating alcoves, camel cushions, A/C, and tea service tray',
+      'Deluxe Double Room at Hotel Nomadic Haveli with carved wooden double bed and twin bed, arched triple windows with golden curtains, carved wooden armchairs, and warm glass lanterns',
+    aspectClass: 'aspect-[4/3]',
   },
   {
     number: '04',
@@ -107,7 +108,7 @@ export const ROOMS = [
     name: 'Family Room',
     subtitle: 'Generous Quarters for Families & Explorers',
     description:
-      'Generously proportioned for families and small groups travelling together, offering dedicated sleeping quarters, natural daylight, and private balcony views across the Golden City.',
+      'Spacious quarters built for families and small groups travelling together, pairing a carved king bed with four wooden bunk beds, arched daylight windows, and heritage lantern accents.',
     bedConfiguration: 'One king bed and four bunk beds',
     size: 'Approximately 41 sq. m.',
     viewInfo: 'Balcony with fort and city views',
@@ -118,9 +119,10 @@ export const ROOMS = [
       'Fort and city views',
       'Suitable for families and groups',
     ],
-    image: roomFamily,
+    image: roomFamilyBunks,
     imageAlt:
-      'Spacious Family Room at Hotel Nomadic Haveli with one king bed, four bunk beds, warm lighting, and hanging lanterns',
+      'Spacious Family Room at Hotel Nomadic Haveli with one carved king bed, four blue wooden bunk beds, arched triple windows, and emerald hanging lanterns',
+    aspectClass: 'aspect-[16/10]',
   },
   {
     number: '05',
@@ -141,6 +143,7 @@ export const ROOMS = [
     ],
     image: null,
     imageAlt: null,
+    aspectClass: 'aspect-[4/3]',
     photoNote:
       'Terrace tent setup photos shared directly on WhatsApp upon enquiry.',
   },
@@ -161,26 +164,31 @@ export const DESERT_EXPERIENCES = [
     number: '01',
     title: 'CAMEL SAFARI',
     description: 'Discover the golden dunes through authentic camel rides.',
+    photoVariant: 'day',
   },
   {
     number: '02',
     title: 'JEEP SAFARI',
     description: 'Explore the desert landscape with local guides.',
+    photoVariant: 'day',
   },
   {
     number: '03',
     title: 'DESERT CAMPING',
     description: 'Experience an unforgettable evening under the stars.',
+    photoVariant: 'campfire',
   },
   {
     number: '04',
     title: 'SUNSET EXPERIENCES',
     description: 'Witness the beauty of the Thar Desert at sunset.',
+    photoVariant: 'campfire',
   },
   {
     number: '05',
     title: 'CAMPFIRE DINING',
     description: 'Enjoy authentic food and memorable evenings.',
+    photoVariant: 'campfire',
   },
 ];
 
@@ -219,93 +227,82 @@ export const PROPERTY_HIGHLIGHTS = [
 
 export const GALLERY_CATEGORIES = [
   'All',
-  'Heritage Architecture',
-  'Rooftop Views',
+  'Fort & City Views',
   'Accommodation',
-  'Restaurant',
-  'Experiences',
+  'Rooftop Dining',
+  'Desert Experiences',
 ];
 
 export const GALLERY_ITEMS = [
   {
-    id: 'fort-terrace-dusk',
-    src: heroFortRooftop,
-    category: 'Rooftop Views',
-    title: 'Twilight Over Jaisalmer Fort',
+    id: 'fort-night-view',
+    src: fortNightPanorama,
+    category: 'Fort & City Views',
+    title: 'Jaisalmer Fort After Dusk',
     caption:
-      'Carved sandstone rooftop seating overlooking the illuminated ramparts of Sonar Quila at dusk.',
-    aspectClass: 'aspect-[5/4]',
+      'Illuminated golden ramparts of Sonar Quila overlooking the glowing streets of the Golden City at night.',
+    aspectClass: 'aspect-[16/9]',
     spanClass: 'md:col-span-7',
   },
   {
-    id: 'jharokha-tower',
-    src: exteriorTower,
-    category: 'Heritage Architecture',
-    title: 'Carved Sandstone Jharokha',
+    id: 'rooftop-baithak-cafe',
+    src: rooftopTerraceCafe,
+    category: 'Rooftop Dining',
+    title: 'Panoramic Rooftop Terrace',
     caption:
-      'Intricately chiseled golden limestone colonnades and overhanging stone balconies.',
-    aspectClass: 'aspect-[5/4]',
+      'Traditional low baithak bolsters, patterned dining tables, and breezy parapet seating above Jaisalmer.',
+    aspectClass: 'aspect-[16/10]',
     spanClass: 'md:col-span-5',
   },
   {
-    id: 'deluxe-alcove',
-    src: roomDeluxe,
-    category: 'Accommodation',
-    title: 'Deluxe Double Jharokha Suite',
+    id: 'desert-campfire-evening',
+    src: desertCampCampfire,
+    category: 'Desert Experiences',
+    title: 'Dusk Campfire on the Dunes',
     caption:
-      'Twin arched sandstone window alcoves dressed with camel cushions and serene fort views.',
-    aspectClass: 'aspect-[5/4]',
+      'Open-sky four-poster canopy bed, glowing brass lanterns, and crackling campfire in the Thar Desert.',
+    aspectClass: 'aspect-[3/4]',
+    spanClass: 'md:col-span-4',
+  },
+  {
+    id: 'deluxe-arched-room',
+    src: roomDeluxeSuite,
+    category: 'Accommodation',
+    title: 'Deluxe Double & Twin Quarters',
+    caption:
+      'Sunlit arched triple windows, carved wooden seating, and warm Rajasthani lantern glow.',
+    aspectClass: 'aspect-[4/3]',
+    spanClass: 'md:col-span-4',
+  },
+  {
+    id: 'desert-morning-dunes',
+    src: desertCampDay,
+    category: 'Desert Experiences',
+    title: 'Morning Tea in the Thar',
+    caption:
+      'Serene daytime sand dunes with woven rattan chairs, Persian rug, and draped canopy lounging.',
+    aspectClass: 'aspect-[3/4]',
+    spanClass: 'md:col-span-4',
+  },
+  {
+    id: 'standard-jharokha-room',
+    src: roomStandardJharokha,
+    category: 'Accommodation',
+    title: 'Standard Double Jharokha Nook',
+    caption:
+      'Carved window seating alcove with Rajasthani bolsters beside golden heritage interiors.',
+    aspectClass: 'aspect-[4/3]',
     spanClass: 'md:col-span-5',
   },
   {
-    id: 'rooftop-sunset-dining',
-    src: restaurantSunset,
-    category: 'Restaurant',
-    title: 'Candlelit Sunset Terrace',
-    caption:
-      'Golden hour dining beside carved sandstone arches above the rooftops of Jaisalmer.',
-    aspectClass: 'aspect-[5/4]',
-    spanClass: 'md:col-span-7',
-  },
-  {
-    id: 'haveli-facade',
-    src: exteriorFacade,
-    category: 'Heritage Architecture',
-    title: 'Traditional Haveli Elevation',
-    caption:
-      'Symmetrical triple-bay sandstone windows and sculpted balconies in warm desert sunlight.',
-    aspectClass: 'aspect-[5/4]',
-    spanClass: 'md:col-span-4',
-  },
-  {
-    id: 'standard-stone-room',
-    src: roomStandard,
+    id: 'family-bunk-room',
+    src: roomFamilyBunks,
     category: 'Accommodation',
-    title: 'Sandstone Heritage Quarters',
-    caption:
-      'Exposed stone masonry paired with hand-carved Rajasthani seating and traditional rugs.',
-    aspectClass: 'aspect-[5/4]',
-    spanClass: 'md:col-span-4',
-  },
-  {
-    id: 'guests-gathering',
-    src: guestsRooftop,
-    category: 'Experiences',
-    title: 'Mornings & Evenings Together',
-    caption:
-      'Travellers sharing meals, stories, and horizon views over the Golden City.',
-    aspectClass: 'aspect-[10/7]',
-    spanClass: 'md:col-span-4',
-  },
-  {
-    id: 'family-quarters',
-    src: roomFamily,
-    category: 'Accommodation',
-    title: 'Spacious Family Quarters',
+    title: 'Spacious Family Room',
     caption:
       'King bed and four bunk beds thoughtfully arranged for families and group journeys.',
-    aspectClass: 'aspect-[5/4]',
-    spanClass: 'md:col-span-6',
+    aspectClass: 'aspect-[16/10]',
+    spanClass: 'md:col-span-7',
   },
 ];
 

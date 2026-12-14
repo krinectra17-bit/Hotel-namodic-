@@ -12,7 +12,7 @@ export default function Restaurant() {
       className="scroll-mt-20 bg-deep-charcoal text-warm-ivory py-14 sm:py-22 lg:py-32 border-b border-sandstone/15"
     >
       <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
-        {/* Sunset Rooftop Photography */}
+        {/* Authentic Rooftop Dining Terrace Photography */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -27,10 +27,10 @@ export default function Restaurant() {
             />
             <figure className="relative photo-zoom-frame overflow-hidden border border-sandstone/25 bg-charcoal-elevated">
               <img
-                src={HOTEL_IMAGES.restaurantSunset}
-                alt="Rooftop dining terrace at Hotel Nomadic Haveli bathed in golden hour light with carved sandstone archways overlooking Jaisalmer"
+                src={HOTEL_IMAGES.rooftopTerraceCafe}
+                alt="Rooftop restaurant at Hotel Nomadic Haveli featuring patterned dining tables, traditional Rajasthani cushioned parapet seats, low coffee tables, and panoramic views over Jaisalmer"
                 loading="lazy"
-                className="w-full aspect-[4/3] object-cover"
+                className="w-full aspect-[16/10] sm:aspect-[16/9] object-cover"
               />
             </figure>
           </div>

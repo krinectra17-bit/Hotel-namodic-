@@ -28,28 +28,28 @@ export default function Hero() {
       ref={containerRef}
       className="relative min-h-[600px] h-[100svh] max-h-[1040px] w-full flex items-end overflow-hidden bg-charcoal-deep"
     >
-      {/* Full-bleed background photograph with subtle settle + scroll parallax */}
+      {/* Full-bleed night panorama of illuminated Jaisalmer Fort & Golden City */}
       <motion.div
         style={prefersReduced ? undefined : { y: bgY }}
         className="absolute inset-0 z-0 will-change-transform"
       >
         <motion.img
-          src={HOTEL_IMAGES.heroFortRooftop}
-          alt="Rooftop terrace of Hotel Nomadic Haveli with carved golden sandstone seating overlooking illuminated Jaisalmer Fort at dusk"
+          src={HOTEL_IMAGES.fortNightPanorama}
+          alt="Illuminated golden ramparts of Jaisalmer Fort and twinkling lights of the Golden City seen after dusk"
           initial={prefersReduced ? false : { scale: 1.07 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full object-cover object-[64%_center] sm:object-center"
+          className="w-full h-full object-cover object-[22%_center] sm:object-center"
         />
       </motion.div>
 
-      {/* Cinematic dark readability scrim preserving golden fort horizon */}
+      {/* Calibrated night scrim preserving illuminated fort ramparts */}
       <div
         aria-hidden="true"
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(23,20,17,0.68) 0%, rgba(23,20,17,0.20) 34%, rgba(23,20,17,0.74) 64%, rgba(23,20,17,0.96) 100%)',
+            'linear-gradient(180deg, rgba(23,20,17,0.72) 0%, rgba(23,20,17,0.18) 34%, rgba(23,20,17,0.68) 64%, rgba(23,20,17,0.95) 100%)',
         }}
       />
       <div
@@ -57,7 +57,7 @@ export default function Hero() {
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at 20% 78%, rgba(23,20,17,0.82) 0%, rgba(23,20,17,0) 66%)',
+            'radial-gradient(circle at 22% 78%, rgba(23,20,17,0.84) 0%, rgba(23,20,17,0) 64%)',
         }}
       />
 

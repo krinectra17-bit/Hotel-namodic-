@@ -5,8 +5,26 @@ import { DESERT_EXPERIENCES, HOTEL_IMAGES } from '../data/hotelData';
 import { openWhatsAppDesertEnquiry } from '../utils/whatsapp';
 
 export default function Experiences() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(2); // Default highlight: 03 Desert Camping (Evening Campfire hero view)
+  const [manualPhotoMode, setManualPhotoMode] = useState(null);
   const prefersReduced = useReducedMotion();
+
+  const currentExp = DESERT_EXPERIENCES[activeIndex] || DESERT_EXPERIENCES[2];
+  const activeMode = manualPhotoMode || currentExp.photoVariant || 'campfire';
+  const activePhoto =
+    activeMode === 'day'
+      ? HOTEL_IMAGES.desertCampDay
+      : HOTEL_IMAGES.desertCampCampfire;
+
+  const activeCaption =
+    activeMode === 'day'
+      ? 'Morning desert light across open Thar sand dunes — canopy lounge & tea table.'
+      : 'Evening campfire, glowing brass lanterns & four-poster desert camp under the Thar sky.';
+
+  const handleAccordionToggle = (idx) => {
+    setManualPhotoMode(null);
+    setActiveIndex(activeIndex === idx ? -1 : idx);
+  };
 
   return (
     <section
@@ -14,9 +32,8 @@ export default function Experiences() {
       className="scroll-mt-20 bg-warm-ivory text-deep-charcoal py-14 sm:py-22 lg:py-32"
     >
       <div className="editorial-container">
-        {/* Top Editorial Intro + Authentic Guest Rooftop Image */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
-          {/* Left Sticky Story & Photo */}
+          {/* Left Story & Tall Portrait Thar Desert Camp Showcase */}
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -41,19 +58,58 @@ export default function Experiences() {
               </p>
             </div>
 
-            <figure className="relative photo-zoom-frame overflow-hidden border border-antique-bronze/25 bg-muted-beige/40">
-              <img
-                src={HOTEL_IMAGES.guestsRooftop}
-                alt="Guests smiling around a rooftop breakfast and evening gathering at Hotel Nomadic Haveli overlooking the panoramic Jaisalmer horizon"
-                loading="lazy"
-                className="w-full aspect-[4/3] object-cover"
-              />
-              <figcaption className="bg-deep-charcoal text-muted-beige px-4 sm:px-5 py-3.5 text-xs tracking-[0.04em] flex items-center justify-between gap-4">
-                <span>
-                  Shared stories and sunrise preparations on the rooftop before heading
-                  into the dunes.
-                </span>
-                <Compass className="w-4 h-4 text-sandstone shrink-0" aria-hidden="true" />
+            {/* 3:4 Portrait Thar Desert Camp Figure */}
+            <figure className="relative overflow-hidden border border-antique-bronze/25 bg-charcoal-deep max-w-md mx-auto lg:mx-0">
+              <div className="relative aspect-[3/4] overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeMode}
+                    src={activePhoto}
+                    alt={
+                      activeMode === 'day'
+                        ? 'Daytime Thar Desert camp setup with draped wooden four-poster bed, woven rattan chairs, Persian rug, and sweeping golden dunes'
+                        : 'Golden-hour Thar Desert camp with illuminated four-poster canopy bed, crackling campfire, glowing brass lanterns, and desert dunes'
+                    }
+                    initial={prefersReduced ? false : { opacity: 0.25 }}
+                    animate={{ opacity: 1 }}
+                    exit={prefersReduced ? undefined : { opacity: 0.25 }}
+                    transition={{ duration: 0.35 }}
+                    className="w-full h-full object-cover"
+                  />
+                </AnimatePresence>
+              </div>
+
+              <figcaption className="bg-deep-charcoal text-muted-beige px-4 sm:px-5 py-3.5 space-y-2.5">
+                <div className="flex items-start justify-between gap-3 text-xs tracking-[0.03em] leading-relaxed">
+                  <span>{activeCaption}</span>
+                  <Compass className="w-4 h-4 text-sandstone shrink-0 mt-0.5" aria-hidden="true" />
+                </div>
+
+                {/* Tactile Day / Evening Camp Photo Switcher */}
+                <div className="flex items-center gap-2 pt-1 border-t border-sandstone/15">
+                  <button
+                    type="button"
+                    onClick={() => setManualPhotoMode('campfire')}
+                    className={`px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer ${
+                      activeMode === 'campfire'
+                        ? 'bg-sandstone text-deep-charcoal'
+                        : 'border border-sandstone/30 text-muted-beige hover:border-sandstone'
+                    }`}
+                  >
+                    Evening Campfire
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setManualPhotoMode('day')}
+                    className={`px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer ${
+                      activeMode === 'day'
+                        ? 'bg-sandstone text-deep-charcoal'
+                        : 'border border-sandstone/30 text-muted-beige hover:border-sandstone'
+                    }`}
+                  >
+                    Morning Dunes
+                  </button>
+                </div>
               </figcaption>
             </figure>
 
@@ -88,7 +144,7 @@ export default function Experiences() {
                   >
                     <button
                       type="button"
-                      onClick={() => setActiveIndex(isOpen ? -1 : idx)}
+                      onClick={() => handleAccordionToggle(idx)}
                       aria-expanded={isOpen}
                       className="w-full py-5 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer group"
                     >
