@@ -5,7 +5,7 @@ import { DESERT_EXPERIENCES, HOTEL_IMAGES } from '../data/hotelData';
 import { openWhatsAppDesertEnquiry } from '../utils/whatsapp';
 
 export default function Experiences() {
-  const [activeIndex, setActiveIndex] = useState(2); // Default highlight: 03 Desert Camping (Evening Campfire hero view)
+  const [activeIndex, setActiveIndex] = useState(2);
   const [manualPhotoMode, setManualPhotoMode] = useState(null);
   const prefersReduced = useReducedMotion();
 
@@ -58,70 +58,92 @@ export default function Experiences() {
               </p>
             </div>
 
-            {/* 3:4 Portrait Thar Desert Camp Figure */}
-            <figure className="relative overflow-hidden border border-antique-bronze/25 bg-charcoal-deep max-w-md mx-auto lg:mx-0">
-              <div className="relative aspect-[3/4] overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={activeMode}
-                    src={activePhoto}
-                    alt={
-                      activeMode === 'day'
-                        ? 'Daytime Thar Desert camp setup with draped wooden four-poster bed, woven rattan chairs, Persian rug, and sweeping golden dunes'
-                        : 'Golden-hour Thar Desert camp with illuminated four-poster canopy bed, crackling campfire, glowing brass lanterns, and desert dunes'
-                    }
-                    initial={prefersReduced ? false : { opacity: 0.25 }}
-                    animate={{ opacity: 1 }}
-                    exit={prefersReduced ? undefined : { opacity: 0.25 }}
-                    transition={{ duration: 0.35 }}
-                    className="w-full h-full object-cover"
-                  />
-                </AnimatePresence>
-              </div>
-
-              <figcaption className="bg-deep-charcoal text-muted-beige px-4 sm:px-5 py-3.5 space-y-2.5">
-                <div className="flex items-start justify-between gap-3 text-xs tracking-[0.03em] leading-relaxed">
-                  <span>{activeCaption}</span>
-                  <Compass className="w-4 h-4 text-sandstone shrink-0 mt-0.5" aria-hidden="true" />
+            {/* Fine-Art Matted 3:4 Portrait Thar Desert Camp Figure */}
+            <div className="gallery-mat max-w-md mx-auto lg:mx-0">
+              <figure className="relative overflow-hidden border border-antique-bronze/20 bg-charcoal-deep">
+                <div className="relative aspect-[3/4] overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={activeMode}
+                      src={activePhoto}
+                      alt={
+                        activeMode === 'day'
+                          ? 'Daytime Thar Desert camp setup with draped wooden four-poster bed, woven rattan chairs, Persian rug, and sweeping golden dunes'
+                          : 'Golden-hour Thar Desert camp with illuminated four-poster canopy bed, crackling campfire, glowing brass lanterns, and desert dunes'
+                      }
+                      initial={prefersReduced ? false : { opacity: 0.25 }}
+                      animate={{ opacity: 1 }}
+                      exit={prefersReduced ? undefined : { opacity: 0.25 }}
+                      transition={{ duration: 0.35 }}
+                      className="w-full h-full object-cover"
+                    />
+                  </AnimatePresence>
                 </div>
 
-                {/* Tactile Day / Evening Camp Photo Switcher */}
-                <div className="flex items-center gap-2 pt-1 border-t border-sandstone/15">
-                  <button
-                    type="button"
-                    onClick={() => setManualPhotoMode('campfire')}
-                    className={`px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer ${
-                      activeMode === 'campfire'
-                        ? 'bg-sandstone text-deep-charcoal'
-                        : 'border border-sandstone/30 text-muted-beige hover:border-sandstone'
-                    }`}
-                  >
-                    Evening Campfire
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setManualPhotoMode('day')}
-                    className={`px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer ${
-                      activeMode === 'day'
-                        ? 'bg-sandstone text-deep-charcoal'
-                        : 'border border-sandstone/30 text-muted-beige hover:border-sandstone'
-                    }`}
-                  >
-                    Morning Dunes
-                  </button>
-                </div>
-              </figcaption>
-            </figure>
+                <figcaption className="bg-deep-charcoal text-muted-beige px-4 sm:px-5 py-4 space-y-3">
+                  <div className="flex items-start justify-between gap-3 text-xs tracking-[0.03em] leading-relaxed">
+                    <span>{activeCaption}</span>
+                    <Compass className="w-4 h-4 text-sandstone shrink-0 mt-0.5" aria-hidden="true" />
+                  </div>
+
+                  {/* Visual Mini-Thumbnail Mood Switcher */}
+                  <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-sandstone/15">
+                    <button
+                      type="button"
+                      onClick={() => setManualPhotoMode('campfire')}
+                      className={`flex items-center gap-2.5 p-1.5 text-left transition-colors cursor-pointer border ${
+                        activeMode === 'campfire'
+                          ? 'border-sandstone bg-charcoal-elevated text-warm-ivory'
+                          : 'border-sandstone/20 text-muted-beige/80 hover:border-sandstone/50'
+                      }`}
+                    >
+                      <img
+                        src={HOTEL_IMAGES.desertCampCampfire}
+                        alt=""
+                        aria-hidden="true"
+                        className="w-8 h-10 object-cover shrink-0"
+                      />
+                      <span className="text-[10px] uppercase tracking-[0.14em] font-semibold leading-tight">
+                        Evening Campfire
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setManualPhotoMode('day')}
+                      className={`flex items-center gap-2.5 p-1.5 text-left transition-colors cursor-pointer border ${
+                        activeMode === 'day'
+                          ? 'border-sandstone bg-charcoal-elevated text-warm-ivory'
+                          : 'border-sandstone/20 text-muted-beige/80 hover:border-sandstone/50'
+                      }`}
+                    >
+                      <img
+                        src={HOTEL_IMAGES.desertCampDay}
+                        alt=""
+                        aria-hidden="true"
+                        className="w-8 h-10 object-cover shrink-0"
+                      />
+                      <span className="text-[10px] uppercase tracking-[0.14em] font-semibold leading-tight">
+                        Morning Dunes
+                      </span>
+                    </button>
+                  </div>
+                </figcaption>
+              </figure>
+            </div>
 
             {/* Desktop CTA */}
             <div className="hidden lg:block">
               <button
                 type="button"
                 onClick={() => openWhatsAppDesertEnquiry()}
-                className="inline-flex items-center justify-center gap-2.5 bg-deep-charcoal hover:bg-antique-bronze text-warm-ivory text-xs uppercase tracking-[0.18em] font-semibold px-7 py-4 transition-colors duration-200 cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2.5 bg-deep-charcoal hover:bg-antique-bronze text-warm-ivory text-xs uppercase tracking-[0.18em] font-semibold px-7 py-4 transition-colors duration-200 cursor-pointer"
               >
                 <span>Plan Your Desert Experience</span>
-                <ArrowUpRight className="w-4 h-4 text-sandstone" aria-hidden="true" />
+                <ArrowUpRight
+                  className="w-4 h-4 text-sandstone transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </motion.div>
@@ -140,16 +162,24 @@ export default function Experiences() {
                 return (
                   <div
                     key={exp.title}
-                    className="border-b border-antique-bronze/25 transition-colors duration-200"
+                    className={`border-b border-antique-bronze/25 transition-colors duration-200 border-l-2 ${
+                      isOpen
+                        ? 'border-l-sandstone bg-ivory-surface/70 pl-4 pr-3'
+                        : 'border-l-transparent pl-2 pr-2'
+                    }`}
                   >
                     <button
                       type="button"
                       onClick={() => handleAccordionToggle(idx)}
                       aria-expanded={isOpen}
-                      className="w-full py-5 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                      className="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left cursor-pointer group"
                     >
-                      <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
-                        <span className="font-display text-2xl sm:text-3xl text-antique-bronze/80 font-medium shrink-0">
+                      <div className="flex items-baseline gap-4 sm:gap-5 min-w-0">
+                        <span
+                          className={`font-display text-2xl sm:text-3xl font-medium shrink-0 transition-colors ${
+                            isOpen ? 'text-sandstone' : 'text-antique-bronze/80'
+                          }`}
+                        >
                           {exp.number}
                         </span>
                         <h3 className="font-display text-2xl sm:text-3xl text-deep-charcoal group-hover:text-antique-bronze transition-colors font-medium tracking-[0.02em]">
@@ -174,7 +204,7 @@ export default function Experiences() {
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <div className="pl-9 sm:pl-14 pb-6 pr-2 space-y-3.5">
+                          <div className="pl-9 sm:pl-12 pb-6 pr-2 space-y-3.5">
                             <p className="text-sm sm:text-base leading-relaxed text-deep-charcoal/85">
                               {exp.description}
                             </p>
@@ -207,7 +237,7 @@ export default function Experiences() {
               </button>
             </div>
 
-            <div className="mt-6 sm:mt-8 bg-ivory-surface border border-antique-bronze/20 p-5 sm:p-6">
+            <div className="mt-6 sm:mt-8 bg-ivory-surface border border-antique-bronze/25 p-5 sm:p-6">
               <p className="text-[11px] uppercase tracking-[0.2em] text-antique-bronze font-semibold">
                 Tailored Directly With Our Hosts
               </p>

@@ -3,16 +3,28 @@ import { ArrowUpRight, UtensilsCrossed } from 'lucide-react';
 import { HOTEL_IMAGES, RESTAURANT_HIGHLIGHTS } from '../data/hotelData';
 import { openWhatsAppDiningEnquiry } from '../utils/whatsapp';
 
+const DINING_RHYTHMS = [
+  { label: 'Morning', detail: 'Chai & fresh breakfast' },
+  { label: 'Dusk', detail: 'Golden hour baithak' },
+  { label: 'Evening', detail: 'Indian & Continental dining' },
+];
+
 export default function Restaurant() {
   const prefersReduced = useReducedMotion();
 
   return (
     <section
       id="dining"
-      className="scroll-mt-20 bg-deep-charcoal text-warm-ivory py-14 sm:py-22 lg:py-32 border-b border-sandstone/15"
+      className="scroll-mt-20 relative overflow-hidden bg-deep-charcoal text-warm-ivory py-14 sm:py-22 lg:py-32 border-b border-sandstone/15"
     >
-      <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
-        {/* Authentic Rooftop Dining Terrace Photography */}
+      {/* Subtle warm sandstone radial backdrop glow */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 left-0 w-full lg:w-2/3 sandstone-aura pointer-events-none"
+      />
+
+      <div className="relative z-10 editorial-container grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-center">
+        {/* Matted Rooftop Dining Terrace Photography */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -25,14 +37,16 @@ export default function Restaurant() {
               aria-hidden="true"
               className="hidden sm:block absolute -bottom-4 -left-4 w-3/4 h-3/4 border border-sandstone/30 pointer-events-none"
             />
-            <figure className="relative photo-zoom-frame overflow-hidden border border-sandstone/25 bg-charcoal-elevated">
-              <img
-                src={HOTEL_IMAGES.rooftopTerraceCafe}
-                alt="Rooftop restaurant at Hotel Nomadic Haveli featuring patterned dining tables, traditional Rajasthani cushioned parapet seats, low coffee tables, and panoramic views over Jaisalmer"
-                loading="lazy"
-                className="w-full aspect-[16/10] sm:aspect-[16/9] object-cover"
-              />
-            </figure>
+            <div className="relative gallery-mat-dark">
+              <figure className="relative photo-zoom-frame overflow-hidden border border-sandstone/20 bg-charcoal-deep">
+                <img
+                  src={HOTEL_IMAGES.rooftopTerraceCafe}
+                  alt="Rooftop restaurant at Hotel Nomadic Haveli featuring patterned dining tables, traditional Rajasthani cushioned parapet seats, low coffee tables, and panoramic views over Jaisalmer"
+                  loading="lazy"
+                  className="w-full aspect-[16/10] sm:aspect-[16/9] object-cover"
+                />
+              </figure>
+            </div>
           </div>
         </motion.div>
 
@@ -51,19 +65,33 @@ export default function Restaurant() {
             </p>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.08] text-warm-ivory font-medium">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.06] text-warm-ivory font-medium">
             Flavours Above the Golden City.
           </h2>
 
-          <p className="text-sm sm:text-base leading-[1.75] text-muted-beige/90">
+          <p className="text-sm sm:text-base leading-[1.78] text-muted-beige/90">
             Enjoy memorable dining experiences surrounded by the golden architecture of
             Jaisalmer. From peaceful morning chai to beautiful sunset dinners, our
             rooftop brings together local flavours, warm hospitality and unforgettable
             views.
           </p>
 
+          {/* 3-Part Editorial Dining Cadence */}
+          <dl className="grid grid-cols-3 gap-3 py-4 border-y border-sandstone/20">
+            {DINING_RHYTHMS.map((rhythm) => (
+              <div key={rhythm.label}>
+                <dt className="text-[10px] uppercase tracking-[0.2em] text-sandstone font-semibold">
+                  {rhythm.label}
+                </dt>
+                <dd className="text-xs sm:text-[13px] text-warm-ivory/90 mt-1 leading-snug">
+                  {rhythm.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
           {/* Culinary Highlights */}
-          <div className="pt-1 space-y-3">
+          <div className="space-y-3">
             <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.22em] text-sandstone font-semibold">
               <UtensilsCrossed className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Kitchen & Terrace Offerings</span>
@@ -72,7 +100,7 @@ export default function Restaurant() {
               {RESTAURANT_HIGHLIGHTS.map((item) => (
                 <li
                   key={item}
-                  className="border border-sandstone/30 bg-charcoal-elevated/80 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs tracking-[0.05em] text-warm-ivory/95"
+                  className="border border-sandstone/30 hover:border-sandstone/65 bg-charcoal-elevated/85 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs tracking-[0.05em] text-warm-ivory/95 transition-colors duration-200"
                 >
                   {item}
                 </li>
@@ -84,10 +112,13 @@ export default function Restaurant() {
             <button
               type="button"
               onClick={openWhatsAppDiningEnquiry}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-sandstone hover:bg-desert-gold text-deep-charcoal text-xs uppercase tracking-[0.18em] font-semibold px-7 py-4 transition-colors duration-200 cursor-pointer"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-sandstone hover:bg-desert-gold text-deep-charcoal text-xs uppercase tracking-[0.18em] font-semibold px-7 py-4 transition-colors duration-200 cursor-pointer"
             >
               <span>Enquire on WhatsApp</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </button>
           </div>
         </motion.div>

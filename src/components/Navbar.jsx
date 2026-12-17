@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { Menu, X, ArrowUpRight, MapPin } from 'lucide-react';
 import { HOTEL_INFO } from '../data/hotelData';
 import { openWhatsAppGeneralEnquiry } from '../utils/whatsapp';
@@ -16,6 +16,14 @@ const NAV_LINKS = [
 export default function Navbar({ isOverlayOpen = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => {
@@ -59,8 +67,8 @@ export default function Navbar({ isOverlayOpen = false }) {
         aria-hidden={mobileOpen}
         className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
           scrolled
-            ? 'bg-deep-charcoal/95 backdrop-blur-md border-b border-sandstone/20 py-3 sm:py-3.5'
-            : 'bg-gradient-to-b from-charcoal-deep/82 via-charcoal-deep/40 to-transparent py-4 sm:py-5 md:py-6'
+            ? 'bg-deep-charcoal/95 backdrop-blur-md border-b border-sandstone/20 py-3 sm:py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.28)]'
+            : 'bg-gradient-to-b from-charcoal-deep/85 via-charcoal-deep/45 to-transparent py-4 sm:py-5 md:py-6'
         }`}
       >
         <div className="editorial-container flex items-center justify-between gap-2 sm:gap-3">
@@ -120,9 +128,13 @@ export default function Navbar({ isOverlayOpen = false }) {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleLinkClick(e, item.href)}
-                className="relative text-xs uppercase tracking-[0.18em] text-warm-ivory/88 hover:text-sandstone transition-colors duration-200 py-1 font-medium"
+                className="group relative text-xs uppercase tracking-[0.18em] text-warm-ivory/88 hover:text-sandstone transition-colors duration-200 py-1 font-medium"
               >
-                {item.label}
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-px bg-sandstone origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300"
+                />
               </a>
             ))}
           </nav>
@@ -143,10 +155,13 @@ export default function Navbar({ isOverlayOpen = false }) {
               href="#booking"
               onClick={(e) => handleLinkClick(e, '#booking')}
               tabIndex={mobileOpen ? -1 : undefined}
-              className="hidden sm:inline-flex items-center gap-2 bg-sandstone hover:bg-desert-gold text-deep-charcoal text-xs uppercase tracking-[0.16em] font-semibold px-5 py-3 transition-colors duration-200"
+              className="group hidden sm:inline-flex items-center gap-2 bg-sandstone hover:bg-desert-gold text-deep-charcoal text-xs uppercase tracking-[0.16em] font-semibold px-5 py-3 transition-colors duration-200"
             >
               <span>Book Your Stay</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUpRight
+                className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
 
             <button
@@ -161,6 +176,15 @@ export default function Navbar({ isOverlayOpen = false }) {
             </button>
           </div>
         </div>
+
+        {/* Fine Golden Sandstone Scroll Progress Hairline */}
+        {!prefersReduced && scrolled && (
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX }}
+            className="absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-antique-bronze via-sandstone to-desert-gold origin-left pointer-events-none"
+          />
+        )}
       </header>
 
       {/* Full-Screen Mobile Navigation Drawer */}

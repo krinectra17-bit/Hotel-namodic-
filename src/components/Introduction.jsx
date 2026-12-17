@@ -21,6 +21,14 @@ const HERITAGE_FACTS = [
   },
 ];
 
+const EDITORIAL_RIBBON = [
+  'Living Fort Heritage',
+  'Hosted by Hanif & Nasir',
+  'Rooftop Dining Over Jaisalmer',
+  'Thar Desert Expeditions',
+  'Complimentary Station Pickup',
+];
+
 export default function Introduction() {
   const prefersReduced = useReducedMotion();
 
@@ -32,9 +40,23 @@ export default function Introduction() {
   return (
     <section
       id="story"
-      className="scroll-mt-20 bg-warm-ivory text-deep-charcoal py-14 sm:py-22 lg:py-32 border-b border-antique-bronze/15"
+      className="scroll-mt-20 bg-warm-ivory text-deep-charcoal border-b border-antique-bronze/20"
     >
-      <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
+      {/* Calm Architectural Signature Ribbon */}
+      <div className="border-b border-antique-bronze/20 bg-ivory-surface/75 py-3.5 overflow-x-auto no-scrollbar">
+        <div className="editorial-container flex items-center justify-between gap-6 whitespace-nowrap text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-antique-bronze font-semibold">
+          {EDITORIAL_RIBBON.map((item, idx) => (
+            <div key={item} className="flex items-center gap-6 shrink-0">
+              <span>{item}</span>
+              {idx < EDITORIAL_RIBBON.length - 1 && (
+                <span className="inline-block w-1.5 h-1.5 rotate-45 border border-sandstone" aria-hidden="true" />
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="editorial-container py-14 sm:py-22 lg:py-32 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">
         {/* Editorial Narrative Column */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 20 }}
@@ -50,11 +72,11 @@ export default function Introduction() {
             </p>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.08] tracking-[-0.01em] text-deep-charcoal font-medium">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.06] tracking-[-0.01em] text-deep-charcoal font-medium">
             Not Just a Place to Stay. A Story to Experience.
           </h2>
 
-          <p className="text-sm sm:text-[1.0625rem] leading-[1.75] text-deep-charcoal/85 font-normal">
+          <p className="text-sm sm:text-[1.0625rem] leading-[1.78] text-deep-charcoal/85 font-normal">
             Nestled within the timeless walls of Jaisalmer Fort, Hotel Nomadic Haveli
             offers an opportunity to experience the Golden City from within its living
             heritage. Hosted by a local desert family, we bring together traditional
@@ -87,10 +109,27 @@ export default function Introduction() {
           <div className="relative">
             <div
               aria-hidden="true"
-              className="hidden sm:block absolute -top-3.5 -right-3.5 w-full h-full border border-sandstone/45 pointer-events-none"
+              className="hidden sm:block absolute -top-3.5 -right-3.5 w-full h-full border border-sandstone/50 pointer-events-none"
             />
 
-            <div className="relative bg-deep-charcoal text-warm-ivory p-7 sm:p-10 lg:p-12 border border-sandstone/30 flex flex-col items-center text-center space-y-6">
+            <div className="relative overflow-hidden bg-deep-charcoal text-warm-ivory p-7 sm:p-10 lg:p-12 border border-sandstone/35 shadow-[0_28px_60px_-24px_rgba(33,29,25,0.4)] flex flex-col items-center text-center space-y-6">
+              {/* Subtle warm sandstone radial aura inside plaque */}
+              <div aria-hidden="true" className="absolute inset-0 sandstone-aura pointer-events-none" />
+
+              {/* Delicate inner corner hairline frame */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-3 border border-sandstone/20 pointer-events-none"
+              />
+
+              {/* Subtle architectural year watermark */}
+              <span
+                aria-hidden="true"
+                className="font-display text-6xl sm:text-7xl text-sandstone/[0.07] tracking-widest absolute top-4 right-6 select-none pointer-events-none"
+              >
+                2019
+              </span>
+
               {/* Triple-Arch Rajasthani Jharokha Vector Line Crest */}
               <svg
                 width="108"
@@ -98,7 +137,7 @@ export default function Introduction() {
                 viewBox="0 0 108 92"
                 fill="none"
                 aria-hidden="true"
-                className="text-sandstone"
+                className="relative z-10 text-sandstone"
               >
                 <path
                   d="M14 84V44C14 31 24 22 24 22C24 22 34 31 34 44V84"
@@ -134,7 +173,7 @@ export default function Introduction() {
                 <circle cx="54" cy="4" r="2" fill="currentColor" />
               </svg>
 
-              <div className="space-y-3 max-w-md">
+              <div className="relative z-10 space-y-3 max-w-md">
                 <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-sandstone font-semibold">
                   Inside Sonar Quila · Living Fort
                 </p>
@@ -149,7 +188,7 @@ export default function Introduction() {
                 </p>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <div className="relative z-10 pt-2 flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => scrollTo('#accommodation')}

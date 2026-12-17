@@ -107,7 +107,7 @@ export default function Gallery({ onLightboxToggle }) {
           </div>
         </div>
 
-        {/* Asymmetric Masonry Grid (2-col compact on small screens for 'All' or 1-col clean for filtered) */}
+        {/* Fine-Art Matted Asymmetric Masonry Grid */}
         <motion.div
           layout={!prefersReduced}
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-5 sm:gap-6 items-start"
@@ -131,52 +131,54 @@ export default function Gallery({ onLightboxToggle }) {
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className={`${dynamicSpan} min-w-0 group`}
               >
-                <button
-                  type="button"
-                  onClick={() => openLightbox(idx)}
-                  aria-label={`View full size photo: ${item.title}`}
-                  className="relative w-full text-left overflow-hidden bg-muted-beige/30 border border-antique-bronze/20 block cursor-pointer photo-zoom-frame"
-                >
-                  <img
-                    src={item.src}
-                    alt={`${item.title} — ${item.caption}`}
-                    loading="lazy"
-                    className={`w-full ${item.aspectClass || 'aspect-[4/3]'} object-cover`}
-                  />
-
-                  {/* Always-visible expand indicator on touch/mobile; rich hover scrim on desktop */}
-                  <span
-                    aria-hidden="true"
-                    className="lg:hidden absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 bg-deep-charcoal/85 text-sandstone border border-sandstone/40"
+                <div className="gallery-mat">
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(idx)}
+                    aria-label={`View full size photo: ${item.title}`}
+                    className="relative w-full text-left overflow-hidden bg-muted-beige/30 border border-antique-bronze/15 block cursor-pointer photo-zoom-frame"
                   >
-                    <Maximize2 className="w-3.5 h-3.5" />
-                  </span>
+                    <img
+                      src={item.src}
+                      alt={`${item.title} — ${item.caption}`}
+                      loading="lazy"
+                      className={`w-full ${item.aspectClass || 'aspect-[4/3]'} object-cover`}
+                    />
 
-                  <div
-                    aria-hidden="true"
-                    className="
-                      hidden lg:flex absolute inset-0 bg-gradient-to-t from-charcoal-deep/80 via-charcoal-deep/10 to-transparent
-                      opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300
-                      flex-col justify-between p-5
-                    "
-                  >
-                    <div className="flex justify-end">
-                      <span className="inline-flex items-center justify-center w-9 h-9 bg-deep-charcoal/85 text-sandstone border border-sandstone/30">
-                        <Maximize2 className="w-4 h-4" />
-                      </span>
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-sandstone font-semibold">
-                        {item.category}
-                      </p>
-                      <p className="font-display text-2xl text-warm-ivory mt-0.5">
-                        {item.title}
-                      </p>
-                    </div>
-                  </div>
-                </button>
+                    {/* Always-visible expand indicator on touch/mobile; rich hover scrim on desktop */}
+                    <span
+                      aria-hidden="true"
+                      className="lg:hidden absolute top-3 right-3 inline-flex items-center justify-center w-8 h-8 bg-deep-charcoal/85 text-sandstone border border-sandstone/40"
+                    >
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    </span>
 
-                <figcaption className="mt-2.5 flex items-baseline justify-between gap-3">
+                    <div
+                      aria-hidden="true"
+                      className="
+                        hidden lg:flex absolute inset-0 bg-gradient-to-t from-charcoal-deep/85 via-charcoal-deep/15 to-transparent
+                        opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300
+                        flex-col justify-between p-5
+                      "
+                    >
+                      <div className="flex justify-end">
+                        <span className="inline-flex items-center justify-center w-9 h-9 bg-deep-charcoal/85 text-sandstone border border-sandstone/30">
+                          <Maximize2 className="w-4 h-4" />
+                        </span>
+                      </div>
+                      <div>
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-sandstone font-semibold">
+                          {item.category}
+                        </p>
+                        <p className="font-display text-2xl text-warm-ivory mt-0.5">
+                          {item.title}
+                        </p>
+                      </div>
+                    </div>
+                  </button>
+                </div>
+
+                <figcaption className="mt-3 flex items-baseline justify-between gap-3 px-0.5">
                   <span className="font-display text-lg text-deep-charcoal font-medium leading-tight">
                     {item.title}
                   </span>
@@ -190,7 +192,7 @@ export default function Gallery({ onLightboxToggle }) {
         </motion.div>
       </div>
 
-      {/* Full-Screen Lightbox */}
+      {/* Full-Screen Lightbox with Thumbnail Strip */}
       <AnimatePresence>
         {activePhoto && (
           <motion.div
@@ -225,7 +227,7 @@ export default function Gallery({ onLightboxToggle }) {
 
             {/* Center Image & Navigation */}
             <div
-              className="relative flex-1 flex items-center justify-center my-4 min-h-0"
+              className="relative flex-1 flex items-center justify-center my-3 sm:my-4 min-h-0"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -245,7 +247,7 @@ export default function Gallery({ onLightboxToggle }) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={prefersReduced ? undefined : { opacity: 0 }}
                 transition={{ duration: 0.25 }}
-                className="max-h-[68vh] sm:max-h-[72vh] max-w-full w-auto h-auto object-contain border border-sandstone/20"
+                className="max-h-[60vh] sm:max-h-[66vh] max-w-full w-auto h-auto object-contain border border-sandstone/25"
               />
 
               <button
@@ -258,18 +260,46 @@ export default function Gallery({ onLightboxToggle }) {
               </button>
             </div>
 
-            {/* Bottom Caption + Mobile Prev/Next */}
+            {/* Bottom Caption, Thumbnails & Mobile Prev/Next */}
             <div
-              className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-sandstone/20 pt-4 text-warm-ivory"
+              className="space-y-3 border-t border-sandstone/20 pt-3.5 text-warm-ivory"
               onClick={(e) => e.stopPropagation()}
             >
-              <div>
-                <h3 className="font-display text-2xl sm:text-3xl text-warm-ivory font-medium">
-                  {activePhoto.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-beige/85 mt-1">
-                  {activePhoto.caption}
-                </p>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                  <h3 className="font-display text-xl sm:text-3xl text-warm-ivory font-medium">
+                    {activePhoto.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-beige/85 mt-0.5">
+                    {activePhoto.caption}
+                  </p>
+                </div>
+
+                {/* Quick Thumbnail Strip */}
+                {filteredItems.length > 1 && (
+                  <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+                    {filteredItems.map((thumb, tIdx) => (
+                      <button
+                        key={thumb.id}
+                        type="button"
+                        onClick={() => setLightboxIndex(tIdx)}
+                        aria-label={`Jump to ${thumb.title}`}
+                        className={`shrink-0 w-12 h-9 overflow-hidden border transition-opacity cursor-pointer ${
+                          tIdx === lightboxIndex
+                            ? 'border-sandstone opacity-100'
+                            : 'border-warm-ivory/20 opacity-50 hover:opacity-85'
+                        }`}
+                      >
+                        <img
+                          src={thumb.src}
+                          alt=""
+                          aria-hidden="true"
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="flex sm:hidden items-center gap-3">
@@ -277,7 +307,7 @@ export default function Gallery({ onLightboxToggle }) {
                   type="button"
                   onClick={showPrev}
                   aria-label="Previous image"
-                  className="flex-1 inline-flex items-center justify-center gap-2 border border-sandstone/40 py-3.5 text-xs uppercase tracking-[0.16em]"
+                  className="flex-1 inline-flex items-center justify-center gap-2 border border-sandstone/40 py-3 text-xs uppercase tracking-[0.16em]"
                 >
                   <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   Prev
@@ -286,7 +316,7 @@ export default function Gallery({ onLightboxToggle }) {
                   type="button"
                   onClick={showNext}
                   aria-label="Next image"
-                  className="flex-1 inline-flex items-center justify-center gap-2 border border-sandstone/40 py-3.5 text-xs uppercase tracking-[0.16em]"
+                  className="flex-1 inline-flex items-center justify-center gap-2 border border-sandstone/40 py-3 text-xs uppercase tracking-[0.16em]"
                 >
                   Next
                   <ChevronRight className="w-4 h-4" aria-hidden="true" />

@@ -33,18 +33,20 @@ export function MobileRoomCard({ room, onSelectForBooking }) {
   return (
     <article
       id={`m-room-${room.id}`}
-      className="w-[86vw] sm:w-[74vw] max-w-[420px] shrink-0 snap-center bg-warm-ivory border border-antique-bronze/25 flex flex-col justify-between overflow-hidden"
+      className="w-[86vw] sm:w-[74vw] max-w-[420px] shrink-0 snap-center bg-warm-ivory border border-antique-bronze/30 shadow-[0_18px_40px_-20px_rgba(33,29,25,0.22)] flex flex-col justify-between overflow-hidden"
     >
       <div>
-        <div className="relative overflow-hidden bg-muted-beige/40">
-          <img
-            src={room.image}
-            alt={room.imageAlt}
-            loading="eager"
-            className={`w-full ${room.aspectClass || 'aspect-[4/3]'} object-cover`}
-          />
-          <div className="absolute top-3 left-3 bg-deep-charcoal/90 text-sandstone px-3 py-1 text-[10px] uppercase tracking-[0.2em] font-semibold">
-            {room.number} / Heritage Stay
+        <div className="p-2 pb-0">
+          <div className="relative overflow-hidden bg-muted-beige/40 border border-antique-bronze/20">
+            <img
+              src={room.image}
+              alt={room.imageAlt}
+              loading="eager"
+              className={`w-full ${room.aspectClass || 'aspect-[4/3]'} object-cover`}
+            />
+            <div className="absolute top-2.5 left-2.5 bg-deep-charcoal/92 text-sandstone border border-sandstone/30 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] font-semibold">
+              {room.number} / Heritage Stay
+            </div>
           </div>
         </div>
 
@@ -133,53 +135,62 @@ export function FeaturedRoomSpread({ room, index, onSelectForBooking }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.18 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-14 border-b border-antique-bronze/20 last:border-b-0"
+      className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center py-16 border-b border-antique-bronze/20 last:border-b-0"
     >
-      {/* Room Photography */}
+      {/* Fine-Art Matted Room Photography */}
       <div
         className={`lg:col-span-7 min-w-0 ${
           isReversed ? 'lg:order-2' : 'lg:order-1'
         }`}
       >
-        <div className="relative group photo-zoom-frame overflow-hidden bg-muted-beige/40 border border-antique-bronze/20">
-          <img
-            src={room.image}
-            alt={room.imageAlt}
-            loading="lazy"
-            className={`w-full ${room.aspectClass || 'aspect-[4/3]'} object-cover`}
-          />
-          <div className="absolute top-4 left-4 bg-deep-charcoal/90 text-sandstone px-3.5 py-1.5 text-[11px] uppercase tracking-[0.22em] font-semibold">
-            {room.number} / Heritage Stay
+        <div className="gallery-mat">
+          <div className="relative group photo-zoom-frame overflow-hidden bg-muted-beige/40 border border-antique-bronze/15">
+            <img
+              src={room.image}
+              alt={room.imageAlt}
+              loading="lazy"
+              className={`w-full ${room.aspectClass || 'aspect-[4/3]'} object-cover`}
+            />
+            <div className="absolute top-3.5 left-3.5 bg-deep-charcoal/92 text-sandstone border border-sandstone/30 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.22em] font-semibold">
+              {room.number} / Heritage Stay
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Editorial Room Details */}
+      {/* Editorial Room Details with Subtle Watermark Numeral */}
       <div
-        className={`lg:col-span-5 min-w-0 space-y-5 ${
+        className={`relative lg:col-span-5 min-w-0 space-y-5 ${
           isReversed ? 'lg:order-1' : 'lg:order-2'
         }`}
       >
-        <div className="space-y-2">
+        <span
+          aria-hidden="true"
+          className="font-display text-[7rem] leading-none text-antique-bronze/[0.08] absolute -top-10 -right-2 select-none pointer-events-none"
+        >
+          {room.number}
+        </span>
+
+        <div className="relative z-10 space-y-2">
           <div className="flex items-baseline gap-3">
-            <span className="font-display text-3xl text-antique-bronze/80 font-medium">
+            <span className="font-display text-3xl text-antique-bronze/85 font-medium">
               {room.number}.
             </span>
             <p className="text-[11px] uppercase tracking-[0.22em] text-antique-bronze font-semibold">
               {room.subtitle}
             </p>
           </div>
-          <h3 className="font-display text-3xl sm:text-4xl text-deep-charcoal leading-[1.1] font-medium">
+          <h3 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] text-deep-charcoal leading-[1.08] font-medium">
             {room.name}
           </h3>
         </div>
 
-        <p className="text-sm sm:text-base leading-relaxed text-deep-charcoal/85">
+        <p className="relative z-10 text-sm sm:text-base leading-relaxed text-deep-charcoal/85">
           {room.description}
         </p>
 
         {/* Key Room Specs */}
-        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-y border-antique-bronze/20">
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-y border-antique-bronze/25">
           <div>
             <dt className="text-[10px] uppercase tracking-[0.2em] text-antique-bronze font-semibold">
               Bed Configuration
@@ -232,10 +243,13 @@ export function FeaturedRoomSpread({ room, index, onSelectForBooking }) {
           <button
             type="button"
             onClick={() => openWhatsAppRoomEnquiry(room.name)}
-            className="inline-flex items-center justify-center gap-2 bg-deep-charcoal hover:bg-antique-bronze text-warm-ivory text-xs uppercase tracking-[0.18em] font-semibold px-6 py-3.5 transition-colors duration-200 cursor-pointer"
+            className="group inline-flex items-center justify-center gap-2 bg-deep-charcoal hover:bg-antique-bronze text-warm-ivory text-xs uppercase tracking-[0.18em] font-semibold px-6 py-3.5 transition-colors duration-200 cursor-pointer"
           >
             <span>Check Availability</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-sandstone" aria-hidden="true" />
+            <ArrowUpRight
+              className="w-3.5 h-3.5 text-sandstone transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </button>
 
           <button

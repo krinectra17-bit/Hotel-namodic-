@@ -129,6 +129,14 @@ export default function BookingForm({ selectedRoom }) {
     checkOut: formData.checkOut || '[Check-out Date]',
   });
 
+  // Compute stay nights cleanly from chosen dates (informational only, no pricing)
+  let stayNights = 0;
+  if (formData.checkIn && formData.checkOut && formData.checkOut > formData.checkIn) {
+    const startMs = new Date(`${formData.checkIn}T00:00:00`).getTime();
+    const endMs = new Date(`${formData.checkOut}T00:00:00`).getTime();
+    stayNights = Math.round((endMs - startMs) / (1000 * 60 * 60 * 24));
+  }
+
   return (
     <section
       id="booking"
@@ -159,7 +167,7 @@ export default function BookingForm({ selectedRoom }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="order-1 lg:order-2 lg:col-span-7 min-w-0 bg-ivory-surface border border-antique-bronze/30 p-5 sm:p-10"
+            className="order-1 lg:order-2 lg:col-span-7 min-w-0 bg-ivory-surface border border-antique-bronze/35 shadow-[0_24px_56px_-28px_rgba(33,29,25,0.22)] p-5 sm:p-10 relative"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-antique-bronze/20">
               <div>
@@ -170,10 +178,17 @@ export default function BookingForm({ selectedRoom }) {
                   Prepare Your Stay Enquiry
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs text-antique-bronze font-medium">
-                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Direct to {HOTEL_INFO.whatsappDisplay}</span>
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {stayNights > 0 && (
+                  <span className="bg-deep-charcoal text-sandstone text-[11px] uppercase tracking-[0.16em] font-semibold px-3 py-1">
+                    {stayNights} {stayNights === 1 ? 'Night' : 'Nights'}
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1.5 text-xs text-antique-bronze font-medium">
+                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Direct to {HOTEL_INFO.whatsappDisplay}</span>
+                </span>
+              </div>
             </div>
 
             <form onSubmit={handleSubmit} noValidate className="space-y-5 sm:space-y-6">

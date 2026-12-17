@@ -93,25 +93,39 @@
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
-/* Sandstone hairline divider */
-.sandstone-rule {
-  height: 1px;
-  background-color: var(--color-hairline-light);
+/* Museum-grade fine-art photo matting on Ivory and Dark Charcoal */
+.gallery-mat {
+  padding: 0.625rem;
+  background-color: var(--color-warm-ivory);
+  border: 1px solid rgba(128, 96, 58, 0.28);
+  box-shadow: 0 24px 54px -26px rgba(33, 29, 25, 0.24);
 }
 
-.sandstone-rule-dark {
-  height: 1px;
-  background-color: var(--color-hairline-dark);
+.gallery-mat-dark {
+  padding: 0.625rem;
+  background-color: var(--color-charcoal-elevated);
+  border: 1px solid rgba(201, 154, 85, 0.28);
+  box-shadow: 0 28px 60px -26px rgba(0, 0, 0, 0.6);
+}
+
+/* Subtle warm radial glow behind dark-section focal art */
+.sandstone-aura {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(201, 154, 85, 0.14) 0%,
+    rgba(201, 154, 85, 0.04) 45%,
+    transparent 72%
+  );
 }
 
 /* Smooth architectural photo hover zoom without layout reflow */
 .photo-zoom-frame img {
-  transition: transform 0.7s var(--ease-editorial);
+  transition: transform 0.75s var(--ease-editorial);
   will-change: transform;
 }
 
 .photo-zoom-frame:hover img {
-  transform: scale(1.04);
+  transform: scale(1.035);
 }
 
 /* Custom date picker indicator visibility on warm ivory */

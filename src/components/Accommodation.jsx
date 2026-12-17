@@ -140,8 +140,23 @@ export default function Accommodation({ onSelectRoom }) {
             ))}
           </div>
 
-          <p className="mt-2 text-center text-[11px] uppercase tracking-[0.2em] text-antique-bronze font-medium">
-            Swipe horizontally · {ROOMS.find((r) => r.id === activeJump)?.number} of{' '}
+          <div className="mt-3 flex items-center justify-center gap-2">
+            {ROOMS.map((room) => (
+              <button
+                key={room.id}
+                type="button"
+                onClick={() => handleJump(room.id)}
+                aria-label={`Jump to ${room.name}`}
+                className={`h-1.5 w-6 transition-colors duration-200 cursor-pointer ${
+                  activeJump === room.id
+                    ? 'bg-antique-bronze'
+                    : 'bg-antique-bronze/25 hover:bg-antique-bronze/45'
+                }`}
+              />
+            ))}
+          </div>
+          <p className="mt-2 text-center text-[10px] uppercase tracking-[0.2em] text-antique-bronze font-medium">
+            Swipe rooms · {ROOMS.find((r) => r.id === activeJump)?.number} of{' '}
             {String(ROOMS.length).padStart(2, '0')}
           </p>
         </div>
