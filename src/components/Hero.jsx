@@ -28,28 +28,35 @@ export default function Hero() {
       ref={containerRef}
       className="relative min-h-[600px] h-[100svh] max-h-[1040px] w-full flex flex-col justify-between overflow-hidden bg-charcoal-deep"
     >
-      {/* Full-bleed twilight panorama of illuminated Jaisalmer Fort & Golden City across mobile and desktop */}
+      {/* Full-bleed twilight panorama: native 9:16 portrait on mobile (zero zoom tearing) and clean 16:9 landscape on desktop */}
       <motion.div
         style={prefersReduced ? undefined : { y: bgY }}
         className="absolute inset-0 z-0 will-change-transform"
       >
-        <motion.img
-          src={HOTEL_IMAGES.fortNightPanorama}
-          alt="Illuminated golden bastions of Jaisalmer Fort and glowing Golden City skyline under a deep twilight sky"
-          initial={prefersReduced ? false : { scale: 1.04 }}
+        <motion.picture
+          initial={prefersReduced ? false : { scale: 1.03 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full object-cover object-[19%_36%] sm:object-[20%_center] md:object-center"
-        />
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          className="block w-full h-full will-change-transform"
+        >
+          <source media="(max-width: 767px)" srcSet={HOTEL_IMAGES.fortNightMobile} />
+          <img
+            src={HOTEL_IMAGES.fortNightPanorama}
+            alt="Illuminated golden bastions of Jaisalmer Fort and glowing Golden City skyline under a deep twilight sky"
+            decoding="async"
+            fetchPriority="high"
+            className="w-full h-full object-cover object-center"
+          />
+        </motion.picture>
       </motion.div>
 
-      {/* Mobile vertical blend scrim: keeps upper fort ramparts & twilight sky luminous while deepening dark luxury contrast */}
+      {/* Mobile vertical blend scrim: keeps fort ramparts bright at center-upper frame while melting smoothly behind lower typography */}
       <div
         aria-hidden="true"
         className="md:hidden absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(16,14,12,0.58) 0%, rgba(16,14,12,0.12) 19%, rgba(16,14,12,0.06) 40%, rgba(16,14,12,0.64) 55%, rgba(16,14,12,0.9) 74%, rgba(16,14,12,0.98) 100%)',
+            'linear-gradient(180deg, rgba(16,14,12,0.5) 0%, rgba(16,14,12,0.06) 22%, rgba(16,14,12,0) 44%, rgba(16,14,12,0.56) 58%, rgba(16,14,12,0.88) 76%, rgba(16,14,12,0.98) 100%)',
         }}
       />
 

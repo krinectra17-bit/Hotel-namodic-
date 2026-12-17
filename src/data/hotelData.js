@@ -1,4 +1,5 @@
 import fortNightPanorama from '../assets/images/fort-night-panorama.webp';
+import fortNightMobile from '../assets/images/fort-night-mobile.webp';
 import rooftopTerraceCafe from '../assets/images/rooftop-terrace-cafe.webp';
 import roomStandardJharokha from '../assets/images/room-standard-jharokha.webp';
 import roomDeluxeSuite from '../assets/images/room-deluxe-suite.webp';
@@ -8,6 +9,7 @@ import desertCampDay from '../assets/images/desert-camp-day.webp';
 
 export const HOTEL_IMAGES = {
   fortNightPanorama,
+  fortNightMobile,
   rooftopTerraceCafe,
   roomStandardJharokha,
   roomDeluxeSuite,
