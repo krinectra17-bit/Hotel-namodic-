@@ -128,6 +128,28 @@
   transform: scale(1.035);
 }
 
+/* Seamless horizontal editorial marquee ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
 /* Custom date picker indicator visibility on warm ivory */
 input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
@@ -155,5 +177,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
   .photo-zoom-frame:hover img {
     transform: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
   }
 }

@@ -144,7 +144,13 @@ export function FeaturedRoomSpread({ room, index, onSelectForBooking }) {
         }`}
       >
         <div className="gallery-mat">
-          <div className="relative group photo-zoom-frame overflow-hidden bg-muted-beige/40 border border-antique-bronze/15">
+          <motion.div
+            initial={prefersReduced ? false : { clipPath: 'inset(8% 0% 0% 0%)', opacity: 0.4 }}
+            whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="relative group photo-zoom-frame overflow-hidden bg-muted-beige/40 border border-antique-bronze/15"
+          >
             <img
               src={room.image}
               alt={room.imageAlt}
@@ -154,7 +160,7 @@ export function FeaturedRoomSpread({ room, index, onSelectForBooking }) {
             <div className="absolute top-3.5 left-3.5 bg-deep-charcoal/92 text-sandstone border border-sandstone/30 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.22em] font-semibold">
               {room.number} / Heritage Stay
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 

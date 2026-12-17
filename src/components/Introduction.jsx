@@ -42,15 +42,24 @@ export default function Introduction() {
       id="story"
       className="scroll-mt-20 bg-warm-ivory text-deep-charcoal border-b border-antique-bronze/20"
     >
-      {/* Calm Architectural Signature Ribbon */}
-      <div className="border-b border-antique-bronze/20 bg-ivory-surface/75 py-3.5 overflow-x-auto no-scrollbar">
-        <div className="editorial-container flex items-center justify-between gap-6 whitespace-nowrap text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-antique-bronze font-semibold">
-          {EDITORIAL_RIBBON.map((item, idx) => (
-            <div key={item} className="flex items-center gap-6 shrink-0">
-              <span>{item}</span>
-              {idx < EDITORIAL_RIBBON.length - 1 && (
-                <span className="inline-block w-1.5 h-1.5 rotate-45 border border-sandstone" aria-hidden="true" />
-              )}
+      {/* Seamless Animated Heritage Marquee Ticker */}
+      <div className="marquee-wrapper border-b border-antique-bronze/20 bg-ivory-surface/80 py-3.5 overflow-hidden">
+        <div className="marquee-track text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-antique-bronze font-semibold">
+          {[0, 1].map((dup) => (
+            <div
+              key={dup}
+              aria-hidden={dup === 1}
+              className="flex items-center gap-6 sm:gap-10 pr-6 sm:pr-10 shrink-0"
+            >
+              {EDITORIAL_RIBBON.map((item) => (
+                <div key={`${dup}-${item}`} className="flex items-center gap-6 sm:gap-10 shrink-0">
+                  <span>{item}</span>
+                  <span
+                    className="inline-block w-1.5 h-1.5 rotate-45 border border-sandstone shrink-0"
+                    aria-hidden="true"
+                  />
+                </div>
+              ))}
             </div>
           ))}
         </div>
@@ -113,16 +122,12 @@ export default function Introduction() {
             />
 
             <div className="relative overflow-hidden bg-deep-charcoal text-warm-ivory p-7 sm:p-10 lg:p-12 border border-sandstone/35 shadow-[0_28px_60px_-24px_rgba(33,29,25,0.4)] flex flex-col items-center text-center space-y-6">
-              {/* Subtle warm sandstone radial aura inside plaque */}
               <div aria-hidden="true" className="absolute inset-0 sandstone-aura pointer-events-none" />
-
-              {/* Delicate inner corner hairline frame */}
               <div
                 aria-hidden="true"
                 className="absolute inset-3 border border-sandstone/20 pointer-events-none"
               />
 
-              {/* Subtle architectural year watermark */}
               <span
                 aria-hidden="true"
                 className="font-display text-6xl sm:text-7xl text-sandstone/[0.07] tracking-widest absolute top-4 right-6 select-none pointer-events-none"
@@ -130,7 +135,7 @@ export default function Introduction() {
                 2019
               </span>
 
-              {/* Triple-Arch Rajasthani Jharokha Vector Line Crest */}
+              {/* Animated Stroke-Drawing Triple-Arch Rajasthani Jharokha Crest */}
               <svg
                 width="108"
                 height="92"
@@ -139,28 +144,44 @@ export default function Introduction() {
                 aria-hidden="true"
                 className="relative z-10 text-sandstone"
               >
-                <path
+                <motion.path
                   d="M14 84V44C14 31 24 22 24 22C24 22 34 31 34 44V84"
                   stroke="currentColor"
                   strokeWidth="1.2"
                   strokeOpacity="0.65"
+                  initial={prefersReduced ? false : { pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 />
-                <path
+                <motion.path
                   d="M40 84V34C40 19 54 8 54 8C54 8 68 19 68 34V84"
                   stroke="currentColor"
                   strokeWidth="1.5"
+                  initial={prefersReduced ? false : { pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
                 />
-                <path
+                <motion.path
                   d="M47 84V39C47 28 54 21 54 21C54 21 61 28 61 39V84"
                   stroke="currentColor"
                   strokeWidth="1"
                   strokeOpacity="0.5"
+                  initial={prefersReduced ? false : { pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 />
-                <path
+                <motion.path
                   d="M74 84V44C74 31 84 22 84 22C84 22 94 31 94 44V84"
                   stroke="currentColor"
                   strokeWidth="1.2"
                   strokeOpacity="0.65"
+                  initial={prefersReduced ? false : { pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 />
                 <line
                   x1="6"
@@ -189,21 +210,23 @@ export default function Introduction() {
               </div>
 
               <div className="relative z-10 pt-2 flex flex-wrap items-center justify-center gap-3">
-                <button
+                <motion.button
+                  whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                   type="button"
                   onClick={() => scrollTo('#accommodation')}
                   className="inline-flex items-center gap-2 bg-sandstone hover:bg-desert-gold text-deep-charcoal text-[11px] uppercase tracking-[0.18em] font-semibold px-5 py-3 transition-colors cursor-pointer"
                 >
                   <span>Explore Rooms</span>
                   <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-                <button
+                </motion.button>
+                <motion.button
+                  whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                   type="button"
                   onClick={() => scrollTo('#gallery')}
                   className="inline-flex items-center gap-2 border border-sandstone/40 hover:border-sandstone text-warm-ivory text-[11px] uppercase tracking-[0.18em] font-semibold px-5 py-3 transition-colors cursor-pointer"
                 >
                   <span>View Gallery</span>
-                </button>
+                </motion.button>
               </div>
             </div>
           </div>

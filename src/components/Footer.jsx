@@ -16,7 +16,7 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="scroll-mt-20 bg-charcoal-deep text-warm-ivory border-t border-sandstone/20 pt-14 sm:pt-20 pb-10"
+      className="scroll-mt-20 bg-charcoal-deep text-warm-ivory border-t border-sandstone/20 pt-14 sm:pt-20 pb-24 lg:pb-10"
     >
       <div className="editorial-container space-y-10 sm:space-y-14">
         {/* Top Masthead */}

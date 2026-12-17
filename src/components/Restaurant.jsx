@@ -38,14 +38,20 @@ export default function Restaurant() {
               className="hidden sm:block absolute -bottom-4 -left-4 w-3/4 h-3/4 border border-sandstone/30 pointer-events-none"
             />
             <div className="relative gallery-mat-dark">
-              <figure className="relative photo-zoom-frame overflow-hidden border border-sandstone/20 bg-charcoal-deep">
+              <motion.figure
+                initial={prefersReduced ? false : { clipPath: 'inset(7% 0% 0% 0%)', opacity: 0.55 }}
+                whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                className="relative photo-zoom-frame overflow-hidden border border-sandstone/20 bg-charcoal-deep"
+              >
                 <img
                   src={HOTEL_IMAGES.rooftopTerraceCafe}
                   alt="Rooftop restaurant at Hotel Nomadic Haveli featuring patterned dining tables, traditional Rajasthani cushioned parapet seats, low coffee tables, and panoramic views over Jaisalmer"
                   loading="lazy"
                   className="w-full aspect-[16/10] sm:aspect-[16/9] object-cover"
                 />
-              </figure>
+              </motion.figure>
             </div>
           </div>
         </motion.div>

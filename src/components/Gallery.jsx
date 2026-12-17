@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/hotelData';
@@ -6,6 +6,7 @@ import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../data/hotelData';
 export default function Gallery({ onLightboxToggle }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const touchStartX = useRef(null);
   const prefersReduced = useReducedMotion();
 
   const filteredItems =
@@ -54,6 +55,28 @@ export default function Gallery({ onLightboxToggle }) {
     };
   }, [lightboxIndex, closeLightbox, showPrev, showNext]);
 
+  const handleTouchStart = (e) => {
+    if (e.touches && e.touches.length === 1) {
+      touchStartX.current = e.touches[0].clientX;
+    }
+  };
+
+  const handleTouchEnd = (e) => {
+    if (
+      touchStartX.current === null ||
+      !e.changedTouches ||
+      e.changedTouches.length === 0
+    ) {
+      return;
+    }
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(deltaX) > 45) {
+      if (deltaX < 0) showNext();
+      else showPrev();
+    }
+  };
+
   const activePhoto =
     lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
 
@@ -94,13 +117,21 @@ export default function Gallery({ onLightboxToggle }) {
                     setSelectedCategory(category);
                     setLightboxIndex(null);
                   }}
-                  className={`shrink-0 px-3.5 py-2 text-[11px] uppercase tracking-[0.13em] transition-colors duration-200 cursor-pointer border whitespace-nowrap ${
+                  className={`relative shrink-0 px-3.5 py-2 text-[11px] uppercase tracking-[0.13em] transition-colors duration-200 cursor-pointer border whitespace-nowrap ${
                     isSelected
-                      ? 'bg-deep-charcoal text-warm-ivory border-deep-charcoal'
+                      ? 'text-warm-ivory border-deep-charcoal'
                       : 'bg-transparent text-deep-charcoal/80 border-antique-bronze/30 hover:border-deep-charcoal'
                   }`}
                 >
-                  {category}
+                  {isSelected && (
+                    <motion.span
+                      layoutId={prefersReduced ? undefined : 'activeGalleryTab'}
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 bg-deep-charcoal"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
                 </button>
               );
             })}
@@ -225,10 +256,12 @@ export default function Gallery({ onLightboxToggle }) {
               </button>
             </div>
 
-            {/* Center Image & Navigation */}
+            {/* Center Image & Navigation (supports mobile horizontal swipe) */}
             <div
-              className="relative flex-1 flex items-center justify-center my-3 sm:my-4 min-h-0"
+              className="relative flex-1 flex items-center justify-center my-3 sm:my-4 min-h-0 touch-pan-y"
               onClick={(e) => e.stopPropagation()}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
             >
               <button
                 type="button"

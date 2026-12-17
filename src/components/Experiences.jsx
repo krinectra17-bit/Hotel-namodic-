@@ -58,10 +58,16 @@ export default function Experiences() {
               </p>
             </div>
 
-            {/* Fine-Art Matted 3:4 Portrait Thar Desert Camp Figure */}
-            <div className="gallery-mat max-w-md mx-auto lg:mx-0">
+            {/* Fine-Art Matted Thar Desert Camp Figure */}
+            <motion.div
+              initial={prefersReduced ? false : { clipPath: 'inset(7% 0% 0% 0%)', opacity: 0.6 }}
+              whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="gallery-mat max-w-[330px] sm:max-w-md mx-auto lg:mx-0"
+            >
               <figure className="relative overflow-hidden border border-antique-bronze/20 bg-charcoal-deep">
-                <div className="relative aspect-[3/4] overflow-hidden">
+                <div className="relative aspect-[4/5] sm:aspect-[3/4] overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activeMode}
@@ -130,7 +136,7 @@ export default function Experiences() {
                   </div>
                 </figcaption>
               </figure>
-            </div>
+            </motion.div>
 
             {/* Desktop CTA */}
             <div className="hidden lg:block">

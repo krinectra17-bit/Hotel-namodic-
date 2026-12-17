@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { ROOMS } from '../data/hotelData';
 import { FeaturedRoomSpread, MobileRoomCard } from './RoomShowcase';
@@ -6,6 +7,7 @@ import { FeaturedRoomSpread, MobileRoomCard } from './RoomShowcase';
 export default function Accommodation({ onSelectRoom }) {
   const [activeJump, setActiveJump] = useState(ROOMS[0].id);
   const carouselRef = useRef(null);
+  const prefersReduced = useReducedMotion();
 
   const handleJump = (roomId) => {
     setActiveJump(roomId);
@@ -77,7 +79,7 @@ export default function Accommodation({ onSelectRoom }) {
           </p>
         </div>
 
-        {/* Interactive Room Quick-Index Strip */}
+        {/* Interactive Room Quick-Index Strip with smooth Framer layoutId pill */}
         <div className="flex items-center justify-between gap-3 py-4 border-b border-antique-bronze/20">
           <nav
             aria-label="Room category index"
@@ -90,14 +92,23 @@ export default function Accommodation({ onSelectRoom }) {
                   key={room.id}
                   type="button"
                   onClick={() => handleJump(room.id)}
-                  className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 text-[11px] sm:text-xs uppercase tracking-[0.14em] transition-colors duration-200 cursor-pointer border ${
+                  className={`relative shrink-0 inline-flex items-center gap-2 px-3.5 py-2 text-[11px] sm:text-xs uppercase tracking-[0.14em] transition-colors duration-200 cursor-pointer border ${
                     isActive
-                      ? 'bg-deep-charcoal text-warm-ivory border-deep-charcoal'
+                      ? 'text-warm-ivory border-deep-charcoal'
                       : 'bg-transparent text-deep-charcoal/80 border-antique-bronze/25 hover:border-deep-charcoal hover:text-deep-charcoal'
                   }`}
                 >
-                  <span className="text-sandstone font-semibold">{room.number}</span>
-                  <span>{room.name}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId={prefersReduced ? undefined : 'activeRoomPill'}
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      className="absolute inset-0 bg-deep-charcoal z-0"
+                    />
+                  )}
+                  <span className="relative z-10 text-sandstone font-semibold">
+                    {room.number}
+                  </span>
+                  <span className="relative z-10">{room.name}</span>
                 </button>
               );
             })}
@@ -105,22 +116,24 @@ export default function Accommodation({ onSelectRoom }) {
 
           {/* Mobile Prev/Next Quick Arrows */}
           <div className="flex lg:hidden items-center gap-1.5 shrink-0">
-            <button
+            <motion.button
+              whileTap={prefersReduced ? undefined : { scale: 0.92 }}
               type="button"
               onClick={() => handleCarouselStep(-1)}
               aria-label="Previous room category"
               className="inline-flex items-center justify-center w-9 h-9 border border-antique-bronze/35 bg-warm-ivory text-deep-charcoal hover:border-deep-charcoal cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <button
+            </motion.button>
+            <motion.button
+              whileTap={prefersReduced ? undefined : { scale: 0.92 }}
               type="button"
               onClick={() => handleCarouselStep(1)}
               aria-label="Next room category"
               className="inline-flex items-center justify-center w-9 h-9 border border-antique-bronze/35 bg-warm-ivory text-deep-charcoal hover:border-deep-charcoal cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </motion.button>
           </div>
         </div>
 
