@@ -39,27 +39,27 @@ export default function Hero() {
           initial={prefersReduced ? false : { scale: 1.04 }}
           animate={{ scale: 1 }}
           transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full object-cover object-[24%_38%] sm:object-[22%_center] md:object-center"
+          className="w-full h-full object-cover object-[19%_36%] sm:object-[20%_center] md:object-center"
         />
       </motion.div>
 
-      {/* Mobile vertical blend scrim: keeps upper fort ramparts & twilight sky luminous while melting cleanly behind text */}
+      {/* Mobile vertical blend scrim: keeps upper fort ramparts & twilight sky luminous while deepening dark luxury contrast */}
       <div
         aria-hidden="true"
         className="md:hidden absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(23,20,17,0.52) 0%, rgba(23,20,17,0.06) 18%, rgba(23,20,17,0) 40%, rgba(23,20,17,0.58) 55%, rgba(23,20,17,0.86) 72%, rgba(23,20,17,0.97) 100%)',
+            'linear-gradient(180deg, rgba(16,14,12,0.58) 0%, rgba(16,14,12,0.12) 19%, rgba(16,14,12,0.06) 40%, rgba(16,14,12,0.64) 55%, rgba(16,14,12,0.9) 74%, rgba(16,14,12,0.98) 100%)',
         }}
       />
 
-      {/* Desktop & tablet readability scrim leaving twilight sky and fort bastions crisp */}
+      {/* Desktop & tablet dark luxury readability scrim */}
       <div
         aria-hidden="true"
         className="hidden md:block absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(23,20,17,0.42) 0%, rgba(23,20,17,0) 24%, rgba(23,20,17,0) 56%, rgba(23,20,17,0.86) 100%)',
+            'linear-gradient(180deg, rgba(16,14,12,0.48) 0%, rgba(16,14,12,0.06) 24%, rgba(16,14,12,0.08) 52%, rgba(16,14,12,0.9) 100%)',
         }}
       />
       <div
@@ -67,7 +67,7 @@ export default function Hero() {
         className="hidden md:block absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at 18% 82%, rgba(23,20,17,0.78) 0%, rgba(23,20,17,0.36) 40%, rgba(23,20,17,0) 70%)',
+            'radial-gradient(ellipse at 20% 80%, rgba(16,14,12,0.82) 0%, rgba(16,14,12,0.44) 42%, rgba(16,14,12,0) 72%)',
         }}
       />
 
