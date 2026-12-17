@@ -28,28 +28,28 @@ export default function Hero() {
       ref={containerRef}
       className="relative min-h-[620px] h-[100svh] max-h-[1040px] w-full flex flex-col justify-end md:justify-between overflow-hidden bg-charcoal-deep"
     >
-      {/* Full-bleed night panorama of illuminated Jaisalmer Fort & Golden City */}
+      {/* Full-bleed twilight panorama of illuminated Jaisalmer Fort & Golden City */}
       <motion.div
         style={prefersReduced ? undefined : { y: bgY }}
         className="absolute inset-0 z-0 will-change-transform"
       >
         <motion.img
           src={HOTEL_IMAGES.fortNightPanorama}
-          alt="Illuminated golden ramparts of Jaisalmer Fort and twinkling lights of the Golden City seen after dusk"
-          initial={prefersReduced ? false : { scale: 1.07 }}
+          alt="Illuminated golden bastions of Jaisalmer Fort and glowing Golden City skyline under a deep twilight sky"
+          initial={prefersReduced ? false : { scale: 1.03 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full h-full object-cover object-[22%_center] sm:object-center"
+          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+          className="w-full h-full object-cover object-[20%_center] sm:object-center"
         />
       </motion.div>
 
-      {/* Calibrated night scrim + warm golden twilight glow on fort horizon */}
+      {/* Selective readability scrim leaving the twilight sky and fort ramparts vibrant and clear */}
       <div
         aria-hidden="true"
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(23,20,17,0.58) 0%, rgba(23,20,17,0.08) 34%, rgba(23,20,17,0.58) 68%, rgba(23,20,17,0.95) 100%)',
+            'linear-gradient(180deg, rgba(23,20,17,0.42) 0%, rgba(23,20,17,0) 24%, rgba(23,20,17,0) 56%, rgba(23,20,17,0.86) 100%)',
         }}
       />
       <div
@@ -57,15 +57,7 @@ export default function Hero() {
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle at 20% 78%, rgba(23,20,17,0.84) 0%, rgba(23,20,17,0) 60%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 z-10 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse at 25% 42%, rgba(201,154,85,0.12) 0%, rgba(201,154,85,0) 55%)',
+            'radial-gradient(ellipse at 18% 82%, rgba(23,20,17,0.78) 0%, rgba(23,20,17,0.36) 40%, rgba(23,20,17,0) 70%)',
         }}
       />
 
